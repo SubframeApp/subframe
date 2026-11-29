@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.3
+
+### Patch Changes
+
+- faa9c09: Install `@subframe/core` with bun or pnpm in projects that use `bun.lock` or `pnpm-workspace.yaml`, or that you ran the CLI from with `bunx` or `pnpm dlx`, instead of failing with npm on `catalog:` dependencies.
+
 ## 1.215.2
 
 ### Patch Changes
