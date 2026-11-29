@@ -29,7 +29,6 @@
     "main-sync": "./bin/main-sync.js"
   },
   "dependencies": {
-    "@antfu/ni": "0.21.8",
     "@bluwy/giget-core": "^0.1.6",
     "@commander-js/extra-typings": "^13.1.0",
     "@segment/analytics-node": "2.1.2",
@@ -42,6 +41,7 @@
     "fetch-retry": "6.0.0",
     "node-fetch": "2.7.0",
     "ora": "8.2.0",
+    "package-manager-detector": "1.9.0",
     "playwright-core": "1.57.0",
     "prompts": "2.4.2",
     "proxy-agent": "^6.5.0",

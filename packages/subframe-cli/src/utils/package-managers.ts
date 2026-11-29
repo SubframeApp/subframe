@@ -1,6 +1,6 @@
-import { detect } from "@antfu/ni"
 import { readFile } from "node:fs/promises"
 import nodeFetch from "node-fetch"
+import { detect, getUserAgent } from "package-manager-detector"
 import { agent } from "../api-endpoints"
 import { NPM_REGISTRY_URL } from "../common"
 import { HttpResponseError } from "../errors"
@@ -29,9 +29,11 @@ export async function getInstalledPackageVersion(packageName: string, cwd: strin
 }
 
 export async function getPackageManager(cwd: string): Promise<PackageManager> {
-  const packageManager = await detect({ programmatic: true, cwd: cwd })
+  // Project files win; the invoking package manager (npx, bunx, pnpm dlx) only matters when the project gives no signal.
+  const detected = await detect({ cwd })
+  const detectedAgent = detected?.agent ?? getUserAgent()
 
-  switch (packageManager) {
+  switch (detectedAgent) {
     case "yarn":
     case "yarn@berry":
       return "yarn"
@@ -41,7 +43,13 @@ export async function getPackageManager(cwd: string): Promise<PackageManager> {
     case "bun":
       return "bun"
     case "npm":
-    default:
+    // We have no add command for these, so fall back to npm.
+    case "pnpm-rush":
+    case "deno":
+    case "nub":
+    case "aube":
+    case "upm":
+    case null:
       return "npm"
   }
 }
