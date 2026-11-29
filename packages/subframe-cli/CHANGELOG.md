@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.2
+
+### Patch Changes
+
+- 0053deb: Check the latest `@subframe/core` version without needing `curl` on your PATH, so `init` and `sync` work on machines that don't have it, such as Windows.
+
 ## 1.215.1
 
 ### Patch Changes
