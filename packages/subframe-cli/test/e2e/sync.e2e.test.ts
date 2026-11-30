@@ -47,6 +47,18 @@ describe("sync", () => {
     expect((result.json() as { error: string }).error).toMatch(/init/i)
   })
 
+  it("reports the init guidance when sync.json has no importAlias", async () => {
+    const dir = makeProjectDir()
+    const { importAlias: _importAlias, ...settingsWithoutAlias } = PROJECT_SETTINGS
+    await scaffoldProject(dir, { syncSettings: settingsWithoutAlias, dirs: ["src"] })
+
+    const result = await runCli(["sync", "--all", "--json", "--no-install"], { cwd: dir, token: TOKEN })
+
+    expect(result.exitCode).toBe(1)
+    expect(result.json()).toMatchObject({ ok: false, command: "sync" })
+    expect((result.json() as { error: string }).error).toMatch(/run the init command/i)
+  })
+
   it("refuses to sync when --projectId disagrees with sync.json", async () => {
     const dir = makeProjectDir()
     await scaffoldProject(dir, { syncSettings: PROJECT_SETTINGS, dirs: ["src"] })
