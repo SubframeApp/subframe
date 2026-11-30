@@ -46,6 +46,11 @@ export const syncCommand = new Command()
         throw new UserError(MALFORMED_INIT_MESSAGE)
       }
 
+      if (!localSyncSettings.importAlias) {
+        log.warn("Local sync settings have no importAlias")
+        throw new UserError(MALFORMED_INIT_MESSAGE)
+      }
+
       const tokenWithTeam = await resolveAccessToken({
         authTokenFlag: opts.authToken,
         teamId: localSyncSettings?.teamId,
