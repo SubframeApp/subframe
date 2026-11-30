@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.4
+
+### Patch Changes
+
+- 7f3243d: `subframe sync` now tells you to run init when `.subframe/sync.json` has no `importAlias`, instead of crashing.
+
 ## 1.215.3
 
 ### Patch Changes
