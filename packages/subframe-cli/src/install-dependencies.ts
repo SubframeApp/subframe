@@ -2,6 +2,7 @@ import { execa } from "execa"
 import { oraPromise } from "ora"
 import { coerce, lt } from "semver"
 import { AUTOINSTALLED_DEPENDENCIES, COMMAND_INSTALL_KEY, COMMAND_NO_INSTALL_KEY } from "./constants"
+import { toUserErrorIfCommandNotFound } from "./errors"
 import { ask } from "./interactive"
 import {
   getInstallCommand,
@@ -70,19 +71,23 @@ export async function installDependencies(
 
   return oraPromise(
     async () => {
-      // Install the explicitly required dependencies like @subframe/core
-      const installPackagesCommand = getInstallPackagesCommand(packageManager, packageSpecifiers)
-      await execa(installPackagesCommand[0], installPackagesCommand.slice(1), {
-        cwd,
-      }).pipeStderr?.(process.stderr)
+      try {
+        // Install the explicitly required dependencies like @subframe/core
+        const installPackagesCommand = getInstallPackagesCommand(packageManager, packageSpecifiers)
+        await execa(installPackagesCommand[0], installPackagesCommand.slice(1), {
+          cwd,
+        }).pipeStderr?.(process.stderr)
 
-      // When creating a new project, we also need to install all of the dependencies in the package.json
-      if (didCreateNewProject) {
-        const installCommand = getInstallCommand(packageManager)
-        await execa(installCommand[0], installCommand.slice(1), { cwd }).pipeStderr?.(process.stderr)
+        // When creating a new project, we also need to install all of the dependencies in the package.json
+        if (didCreateNewProject) {
+          const installCommand = getInstallCommand(packageManager)
+          await execa(installCommand[0], installCommand.slice(1), { cwd }).pipeStderr?.(process.stderr)
+        }
+
+        return { didInstall: true }
+      } catch (err) {
+        throw toUserErrorIfCommandNotFound(err, packageManager)
       }
-
-      return { didInstall: true }
     },
     {
       text: `Installing dependencies with ${packageManager}`,

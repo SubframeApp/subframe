@@ -53,3 +53,18 @@ export function toUserErrorIfPermissionDenied(err: unknown, platform: NodeJS.Pla
   const subject = [path, dest].filter((p) => p !== undefined).join(" -> ") || "a file"
   return new UserError(`Permission denied (${code}) for ${subject}. ${permissionFixHint(platform, code)}`)
 }
+
+/** A package manager that isn't installed is the user's environment, not a CLI bug. */
+export function toUserErrorIfCommandNotFound(err: unknown, command: string): unknown {
+  if (!(err instanceof Error)) {
+    return err
+  }
+  // execa rethrows the spawn failure itself, so code and syscall survive.
+  const { code, syscall } = err as NodeJS.ErrnoException
+  if (code !== "ENOENT" || syscall !== `spawn ${command}`) {
+    return err
+  }
+  return new UserError(
+    `Could not run "${command}" because it isn't installed or isn't on your PATH. Install ${command}, then try again.`,
+  )
+}
