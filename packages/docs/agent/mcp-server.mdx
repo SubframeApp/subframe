@@ -53,20 +53,23 @@ An empty project has no theme or components, which suits importing designs. The 
 
 ### Pages
 
-| Tool                  | Description                                                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| `list_pages`          | List all pages and the canvases they belong to                                                     |
-| `get_page_info`       | Get a page's generated React and Tailwind code                                                     |
-| `get_design_guidance` | Get Subframe's reference by topic: writing pages, writing components, or importing a design system |
-| `create_page`         | Add an empty page to a canvas for the agent to write                                               |
-| `edit_page`           | Edit a page element's content, structure, and styles                                               |
-| `design_page`         | Generate page designs with Subframe's AI, in the background                                        |
-| `update_node_styles`  | Replace elements' Tailwind classes while preserving content and structure                          |
-| `screenshot_page`     | Screenshot a page or a single element, optionally at another width                                 |
-| `delete_page`         | Delete a page                                                                                      |
-| `finish_working`      | Tell collaborators the agent has finished working on the project                                   |
+| Tool                     | Description                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `list_pages`             | List all pages and the canvases they belong to                                                     |
+| `get_page_info`          | Get a page's generated React and Tailwind code                                                     |
+| `get_design_guidance`    | Get Subframe's reference by topic: writing pages, writing components, or importing a design system |
+| `create_page`            | Add an empty page to a canvas for the agent to write                                               |
+| `edit_page`              | Edit a page element's content, structure, and styles                                               |
+| `design_page`            | Generate page designs with Subframe's AI, in the background                                        |
+| `update_node_styles`     | Replace elements' Tailwind classes while preserving content and structure                          |
+| `set_click_interactions` | Link elements to other pages, or to open and close overlays, for clicking through in preview       |
+| `screenshot_page`        | Screenshot a page or a single element, optionally at another width                                 |
+| `delete_page`            | Delete a page                                                                                      |
+| `finish_working`         | Tell collaborators the agent has finished working on the project                                   |
 
 A page fills in on the canvas as the agent writes it, and glows for everyone with the project open while an agent works on it. The agent calls `finish_working` when it's done.
+
+`set_click_interactions` sets the same On click [interactions](/design/prototype-mode/click-through-prototypes) as the Inspector: **Navigate to...**, **Open overlay...**, and **Close overlay**. Links on a page layout apply to every page that uses it.
 
 ### Components
 
