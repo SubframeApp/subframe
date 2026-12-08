@@ -284,6 +284,7 @@
     { "source": "/designing/personalizing-ai", "destination": "/design/documents" },
     { "source": "/designing/using-ai-to-design", "destination": "/design/ask-ai/prompt-to-design" },
     { "source": "/designing/version-history", "destination": "/design/projects/version-history" },
+    { "source": "/desktop-app/making-live-edits", "destination": "/browser/making-live-edits" },
     { "source": "/developing/adding-business-logic", "destination": "/develop/concepts/syncing-components#adding-business-logic" },
     { "source": "/developing/auth-tokens", "destination": "/admin/auth-tokens" },
     { "source": "/developing/copy-paste-pages", "destination": "/design/code-mode/overview#inspecting-page-code" },
