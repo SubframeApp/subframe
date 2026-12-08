@@ -136,7 +136,7 @@
           "agent/connecting-your-codebase",
           "agent/giving-your-agent-context",
           "agent/making-code-changes",
-          "agent/managing-chats",
+          "agent/managing-sessions",
           "agent/troubleshooting"
         ]
       },
@@ -240,6 +240,7 @@
     { "source": "/adding-business-logic", "destination": "/develop/concepts/syncing-components#adding-business-logic" },
     { "source": "/admin/managing-projects", "destination": "/design/projects/overview" },
     { "source": "/admin/version-history", "destination": "/design/projects/version-history" },
+    { "source": "/agent/managing-chats", "destination": "/agent/managing-sessions" },
     { "source": "/ai/export-to-bolt", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },
     { "source": "/ai/export-to-cursor", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },
     { "source": "/ai/export-to-lovable", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },

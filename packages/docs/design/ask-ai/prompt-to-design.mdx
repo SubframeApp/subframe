@@ -1,8 +1,9 @@
 ---
 title: Generating designs
-description: Generate AI designs in Agent chat, edit pages and components, and update your Subframe theme.
+description: Generate designs with the agent, edit pages and components, and update your Subframe theme.
 ---
 
+{/* TODO: Update image */}
 <Frame>
   <img src="/images/ask-ai/ask-ai-mode.png" alt="The editor with agent chat docked on the right, showing its empty state, a Continue conversation from another agent suggestion, and the message composer with the model picker" />
 </Frame>
@@ -16,15 +17,15 @@ You can prompt the agent to generate page designs, edit your existing designs, o
 - **Generate images** — Ask for an illustration, photo, logo, or icon, and the agent makes it to fit your page and adds it to your project's images
 - **Answer questions** — Search Subframe docs for help with features and development workflows
 
-Agent chat is for creating and updating designs. For adding interactivity and state, use [Prototype mode](/design/prototype-mode/overview).
+The agent is for creating and updating designs. For adding interactivity and state, use [Prototype mode](/design/prototype-mode/overview).
 
 ## Getting started
 
-1. Click the **Agent** button in the toolbar or press <kbd>Cmd</kbd> + <kbd>/</kbd>
+1. Click **New** in the sidebar. To ask about a design you're viewing, click **Chat** in the top bar or press <kbd>Cmd</kbd> + <kbd>/</kbd> instead.
 2. Type a prompt and press <kbd>Enter</kbd> or click the send button
-3. The agent creates a new conversation and responds to your prompt
+3. The agent starts a [session](/agent/managing-sessions) and responds to your prompt
 
-Agent chat docks to the right side of the editor and follows you across your project — it's available on all project level pages.
+In a session, the chat sits beside the designs it makes. Outside a session, the chat docks beside the design you're viewing.
 
 The agent chooses how to respond based on your prompt:
 
@@ -66,21 +67,9 @@ From there you can:
 - **Edit visually** — Open any page in [design mode](/design/design-mode/layers) for manual edits
 - **Delete** the alternatives you don't want
 
-## Conversation history
+## Returning to earlier work
 
-Your conversations persist across sessions and pages so you can reference past generations.
-
-Click the history button at the top of agent chat to see every chat in the project, grouped by recency — or hover over it to peek at the list. An animated indicator means a chat is still working, and a dot marks unread results. Click the **+** button to start a new chat.
-
-Each chat is labeled with the page, component, or canvas it last worked on. Click the label in the chat header to jump to that resource.
-
-<Frame>
-  <img
-    src="/images/ask-ai/chat-history-menu.png"
-    className="w-[446px]"
-    alt="The chat history menu open from the agent chat header, with New chat at the top and chats grouped under Today and Yesterday, each labeled with its page and when it last ran"
-  />
-</Frame>
+Each chat and the designs it makes stay together in a session. Click a session under **Recent** in the sidebar to pick it up where you left off. See [Managing sessions](/agent/managing-sessions).
 
 ## Adding context {#agent-chat-toolbar}
 
@@ -98,11 +87,11 @@ You can also use [quick edits](/design/ask-ai/making-quick-edits) to make target
 
 <AccordionGroup>
 <Accordion title="The agent is not applying changes where I want them">
-Agent chat is great for generating new designs or making broad changes to your page. But for more targeted edits, you may want to use [quick edits](/design/ask-ai/making-quick-edits).
+The agent is great for generating new designs or making broad changes to your page. But for more targeted edits, you may want to use [quick edits](/design/ask-ai/making-quick-edits).
 </Accordion>
 
 <Accordion title="How do I use the agent with components?">
-  Open the component editor and use the same agent chat to insert elements, create variants, and refactor components.
+  Open the component editor and ask the agent to insert elements, create variants, and refactor components.
   You can also right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions) and select
   **Ask agent to edit...**.
 </Accordion>
