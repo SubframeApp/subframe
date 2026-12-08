@@ -28,7 +28,7 @@ Start another chat when you want a fresh conversation about the same work. For a
 
 ## Tracking active and unread chats
 
-An animated indicator beside a session in **Recent** means its agent is still working. A dot marks a chat with a reply you haven't read.
+An animated indicator beside a session in **Recent** means its agent is still working. In a session, a dot on a chat's tab or in its list of chats marks a reply you haven't read.
 
 You can switch sessions or close the chat without stopping work in progress.
 
@@ -42,7 +42,7 @@ Click <Icon icon="ellipsis" size={16} /> on a session in **Recent** and select:
 
 ## Working in a worktree
 
-In the desktop app, a session can work in its own git worktree: a copy of your [connected codebase](/agent/connecting-your-codebase) on its own branch. Sessions in their own worktrees don't change each other's files, and their designs stay shared in Library.
+In the desktop app, a session can work in its own git worktree: a copy of your [connected codebase](/agent/connecting-your-codebase) on its own branch. Sessions in their own worktrees don't change each other's files, and their designs stay shared in Library. The connected folder must be a git repository.
 
 1. Click **New** in the sidebar
 2. Turn on **Worktree** above the chat box
@@ -51,7 +51,7 @@ In the desktop app, a session can work in its own git worktree: a copy of your [
 
 Subframe makes the worktree when you send the first message, in your repository's `.subframe/worktrees` folder, on a new `subframe/…` branch. To copy files that git ignores, such as `.env`, into new worktrees, list them in a `.worktreeinclude` file at the root of your repository.
 
-In a worktree session, click the branch name above the chat box to see the worktree's folder, then select **Open folder** to open it. A <Icon icon="git-fork" size={16} /> icon marks these sessions in **Recent**.
+In a worktree session, click the branch name above the chat box to see the worktree's folder, then select **Open folder** to open it. While its agent isn't working, a <Icon icon="git-fork" size={16} /> icon marks a worktree session in **Recent**.
 
 Deleting a session also removes the worktree Subframe made for it. If that worktree has uncommitted files or commits that aren't on any branch, Subframe asks whether to keep it or delete it.
 
