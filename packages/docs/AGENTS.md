@@ -244,12 +244,18 @@ When you retake a screenshot, keep what the old one showed: the same state, open
 ## Terminology
 
 **Consistent terms:**
-- Agent chat (replaces "Ask AI"—never use the old name)
+- Session: holds your chats and everything they made. Start one with **New**; the sidebar lists them under **Recent**. Never call a session a chat, thread, conversation, or task.
+- Chat: one conversation with the agent inside a session (never "Agent chat" or "Ask AI")
+- Library: a project's designs, theme, components, snippets, icons, and docs, shared with the team and every agent
+- Subframe agent: the built-in agent, which runs on Subframe agent credits ("credits" after the first mention; never "Subframe AI credits" or "AI credits")
+- Your Claude or ChatGPT plan: what Claude Code or Codex runs on (never "subscription" for these)
+- Component kit: the components and theme a new project can include (never "prebuilt", "starter", or "ready-made")
+- Desktop app: the one label for desktop-only features
 - Design mode, Prototype mode, Export mode
 - Inspector panel, Layers panel
-- Component library
+- Design system: a project's theme and components
 - Theme
-- MCP server
+- MCP server (in developer docs; elsewhere, "connect Subframe to Claude, ChatGPT, or Cursor")
 - CLI
 - Properties, Slots
 - Stacks

@@ -20,7 +20,7 @@ Once configured, your coding agent can access Subframe automatically when you pr
 
 <CopyMcpLink />
 
-`design_page`, `design_component`, and `design_snippet` generate with the Subframe agent and use your [Subframe agent credits](/admin/pricing-and-plans#subframe-agent-credits), even if your coding agent runs on your own plan. To make a page, component, or snippet without credits, your agent writes it itself with `create_page` and `edit_page`, `create_component` and `edit_component`, or `create_snippet` and `edit_snippet`. [Agent chat](/agent/overview) always works this way.
+`design_page`, `design_component`, and `design_snippet` generate with the Subframe agent and use your [Subframe agent credits](/admin/pricing-and-plans#subframe-agent-credits), even if your coding agent runs on your own plan. To make a page, component, or snippet without credits, your agent writes it itself with `create_page` and `edit_page`, `create_component` and `edit_component`, or `create_snippet` and `edit_snippet`. [The agent in Subframe](/agent/overview) always works this way.
 
 ### Opening designs in chat
 
@@ -194,7 +194,7 @@ A project can hold several themes that share token names but differ in values. A
 | `delete_fonts`        | Delete custom fonts, switching every use to a replacement font                     |
 | `delete_images`       | Delete images, turning each reference into a plain image URL                       |
 
-The agent uploads files with `curl`, so importing icons, fonts and images needs an agent that can run commands, like Claude Code, Codex, Cursor, or an agent in Subframe’s Agent chat — the upload link accepts files for 10 minutes, and uploaded files can be added with `add_icons` / `add_fonts` / `add_images` for about a day. A same-name icon upload replaces the earlier one everywhere it's used; a font family named like a Google font is rejected. `add_images` always adds a new image and never replaces one. Reference an image with `<img src="{url}">` in design code or `edit_page`, using the URL from `add_images` or `list_images`.
+The agent uploads files with `curl`, so importing icons, fonts and images needs an agent that can run commands, like Claude Code, Codex, Cursor, or the agent in Subframe — the upload link accepts files for 10 minutes, and uploaded files can be added with `add_icons` / `add_fonts` / `add_images` for about a day. A same-name icon upload replaces the earlier one everywhere it's used; a font family named like a Google font is rejected. `add_images` always adds a new image and never replaces one. Reference an image with `<img src="{url}">` in design code or `edit_page`, using the URL from `add_images` or `list_images`.
 
 ### Capturing pages
 
