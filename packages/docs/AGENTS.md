@@ -244,7 +244,7 @@ When you retake a screenshot, keep what the old one showed: the same state, open
 ## Terminology
 
 **Consistent terms:**
-- Session: holds your chats and everything they made. Start one with **New**; the sidebar lists them under **Recent**. Never call a session a chat, thread, conversation, or task.
+- Session: one piece of work with your agent. It has its own chats and tabs. Start one with **New**; the sidebar lists them under **Recent**. Never call a session a chat, thread, conversation, or task.
 - Chat: one conversation with the agent inside a session (never "Agent chat" or "Ask AI")
 - Library: a project's designs, theme, components, snippets, icons, and docs, shared with the team and every agent
 - Subframe Agent: the built-in agent, which runs on Subframe Agent credits ("credits" after the first mention; never "Subframe AI credits" or "AI credits")
