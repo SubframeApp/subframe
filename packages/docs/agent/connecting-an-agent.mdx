@@ -1,56 +1,55 @@
 ---
 title: Connecting an agent
-description: Use Subframe AI credits or connect your Claude Code or Codex subscription.
+description: Use Subframe agent credits, or connect Claude Code or Codex with your Claude or ChatGPT plan.
 ---
 
 import DownloadDesktopCta from "/snippets/download-desktop-cta.mdx"
 
 <DownloadDesktopCta />
 
-[Agent chat](/agent/overview) works with Subframe AI credits or an existing Claude Code or Codex subscription.
+[The agent](/agent/overview) runs on Subframe agent credits, or on your Claude or ChatGPT plan through Claude Code or Codex.
 
 To let the agent work in a local project, [connect your codebase](/agent/connecting-your-codebase).
 
-## Using Subframe AI credits
+## Using Subframe agent credits
 
-Subframe AI credits let you use models in Agent chat without connecting another subscription.
+The Subframe agent runs on Subframe agent credits, so you can use it without connecting your own plan.
 
-1. Open **Agent** chat
-2. Click the model name at the bottom of the chat
-3. Select a model under **Subframe Credits**
+1. Click the model name at the bottom of the chat
+2. Select a model under **Subframe Credits**
 
-Messages use the [Subframe AI credits included with your seat](/admin/pricing-and-plans#subframe-ai-credits).
+Messages use the [credits included with your seat](/admin/pricing-and-plans#subframe-agent-credits).
 
-## Connecting your Claude Code or Codex subscription
+## Connecting your Claude or ChatGPT plan
 
-Connecting a subscription lets you use its models inside Subframe. This requires the [desktop app](/desktop-app).
+Connect Claude Code with your Claude plan, or Codex with your ChatGPT plan, to use their models in Subframe. This requires the [desktop app](/desktop-app).
 
 <Tabs>
   <Tab title="Claude Code">
-    1. Open **Agent** chat, click the model name, then select **Manage agents**
+    1. Click the model name at the bottom of the chat, then select **Manage agents**
 
     2. Click **Connect** under **Claude Code**
 
-    3. Sign in with your Anthropic subscription
+    3. Sign in with your Claude account
 
   </Tab>
   <Tab title="Codex">
-    1. Open **Agent** chat, click the model name, then select **Manage agents**
+    1. Click the model name at the bottom of the chat, then select **Manage agents**
 
     2. Click **Connect** under **Codex**
 
-    3. Sign in with your ChatGPT subscription
+    3. Sign in with your ChatGPT account
 
   </Tab>
 </Tabs>
 
 ## Using your local Claude Code and Codex settings
 
-By default, a connected subscription loads your own MCP servers, skills, plugins, hooks, `CLAUDE.md` or `AGENTS.md`, and shell environment, so the agent works with the same setup you use in the terminal. Subframe's own tools stay available.
+By default, a connected Claude Code or Codex loads your own MCP servers, skills, plugins, hooks, `CLAUDE.md` or `AGENTS.md`, and shell environment, so the agent works with the same setup you use in the terminal. Subframe's own tools stay available.
 
 To use only Subframe's setup, click the model name, select **Manage agents**, and turn off **Use local Claude Code and Codex settings**. The switch appears once you connect Claude Code or Codex.
 
-Chats that use Subframe AI credits never load your local settings.
+Chats that use Subframe agent credits never load your local settings.
 
 ### Running your skills
 
@@ -58,11 +57,11 @@ Type <kbd>/</kbd> anywhere in a message to pick one of your Claude Code or Codex
 
 ## Choosing a model and effort
 
-1. Click the model name at the bottom of Agent chat
-2. Select a model from your subscription or **Subframe Credits**
+1. Click the model name at the bottom of the chat
+2. Select a model from your Claude or ChatGPT plan, or under **Subframe Credits**
 3. Select an **Effort** level if the model supports it
 
-## Disconnecting your subscription
+## Disconnecting Claude Code or Codex
 
 1. Click the model name and select **Manage agents**
 2. Click **Connected** under **Claude Code** or **Codex**
