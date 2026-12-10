@@ -3,10 +3,11 @@ title: Overview
 description: Learn the Subframe editor interface and navigate between editing modes.
 ---
 
-The Subframe editor is where you design pages, build components, and export production-ready code. Switch between three modes depending on your task, and open agent chat from any of them.
+The Subframe editor is where you design pages, build components, and export production-ready code. Switch between three modes depending on your task, and open the chat from any of them.
 
 ## Editor modes
 
+{/* TODO: Update image */}
 <Frame>
   <img
     src="/images/editor/editor-modes.png" className="w-[304px]"
@@ -28,23 +29,24 @@ Use the mode tabs at the top of the Inspector panel to switch between the follow
   </Card>
 </CardGroup>
 
-[Agent chat](/design/ask-ai/prompt-to-design) is available in every mode. Click the **Agent** button in the toolbar or press <kbd>Cmd</kbd> + <kbd>/</kbd> to open the docked panel and generate pages, components, and theme changes from a prompt.
+[The agent](/design/ask-ai/prompt-to-design) is available in every mode. In a session, the chat sits beside your designs. Outside a session, click **Chat** in the top bar or press <kbd>Cmd</kbd> + <kbd>/</kbd> to open it. Ask it to generate pages, components, and theme changes from a prompt.
 
 ## Editor layout
 
 The editor consists of three main areas: left panel, canvas (center), and Inspector (right panel).
 
+{/* TODO: Update image */}
 <Frame>
   <img src="/images/editor/editor-layout.png" alt="Editor layout showing the left panel, canvas, and inspector" />
 </Frame>
 
 ### Left panel
 
-You have the following panels available to you:
+The left panel has two tabs:
 
-**Pages** — Switch between pages and canvases in your project.
+**Library** — Browse your project's designs, theme, components, snippets, icons, and docs.
 
-**Layers** — View and organize the element hierarchy for the current page. Select, reorder, or group elements. When editing a component, Layers also lists its [subcomponents](/design/components/subcomponents).
+**Layers** — View and organize the element hierarchy for the current page. Select, reorder, or group elements. When editing a component, Layers also lists its [subcomponents](/design/components/subcomponents). Layers opens by default while you edit a page.
 
 ### Canvas (center)
 
@@ -56,13 +58,13 @@ A toolbar at the bottom of the canvas gives you quick access to actions: the **S
 
 ### Inspector (right panel)
 
-This is the context-aware properties panel that changes based on editor mode and selected element. The top of the Inspector holds the **Share** button, collaborator avatars, and the mode tabs.
+This is the context-aware properties panel that changes based on editor mode and selected element. The top of the Inspector holds the mode tabs.
 
 For example, in design mode, you'll see layout, sizing, colors, backgrounds, borders, shadows, padding, overflow, and component properties. In export mode, you'll see the code for the selected element and options to export it as an image.
 
 ### Show and hide panels
 
-Press <kbd>Cmd</kbd> + <kbd>\\</kbd> to cycle through panel layouts: both panels visible, left panel collapsed, then both panels hidden. Press <kbd>Cmd</kbd> + <kbd>.</kbd> to show or hide all panels at once, including agent chat. On the web, click the panel icon <Icon icon="panel-right" size={16} /> next to the **Agent** button to show or hide the Inspector.
+Press <kbd>Cmd</kbd> + <kbd>\\</kbd> to cycle through panel layouts: both panels visible, left panel collapsed, then both panels hidden. Press <kbd>Cmd</kbd> + <kbd>.</kbd> to show or hide all panels at once, including the sidebar and the chat. Click the panel icon <Icon icon="panel-right" size={16} /> in the top bar to show or hide the Inspector.
 
 ## Responsive breakpoints
 
@@ -83,10 +85,11 @@ We recommend you design for desktop first, then add overrides only where needed.
 
 ## Collaboration
 
-Multiple team members can edit simultaneously. See who's viewing or editing with avatars at the top of the Inspector panel.
+Multiple team members can edit simultaneously. See who's viewing or editing with avatars at the right end of the top bar.
 
+{/* TODO: Update image */}
 <Frame>
   <img src="/images/editor/editor-modes.png" className="w-[304px]" alt="The top of the Inspector panel with a collaborator avatar and the Share button" />
 </Frame>
 
-Click the **Share** button at the top of the Inspector panel to invite team members or create view-only links. Set roles (viewer/editor) and toggle public preview access.
+Click **Share** in the top bar to invite team members or create view-only links. Set roles (viewer/editor) and toggle public preview access.
