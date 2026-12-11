@@ -1,5 +1,6 @@
 ```tsx SignInPage.tsx expandable
 import React from "react"
+import { FeatherMail } from "@subframe/core"
 import { Button } from "@/ui/components/Button"
 import { SocialSignInButton } from "@/ui/components/SocialSignInButton"
 // [!code ++:2]
@@ -44,7 +45,7 @@ function SignInPage() {
           className="h-10 w-full flex-none"
           variant="brand-secondary"
           size="large"
-          icon="FeatherMail"
+          icon={<FeatherMail />}
           // [!code ++:3]
           onClick={() => {
             navigate("/sign-in/email")

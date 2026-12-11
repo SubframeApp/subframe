@@ -21,13 +21,19 @@ For company context, brand voice, and design guidelines, use [design docs](/desi
 
 You should see the **Code export settings** dialog.
 
-{/* TODO: Add a current screenshot of code export settings without the retired company-context fields. */}
+<Frame>
+  <img
+    src="/images/projects/code-export-settings.png"
+    className="w-[834px]"
+    alt="The Code export settings dialog over the dimmed editor, with the Import alias field set to @/ui, Icon imports showing a code preview with Import as component selected, Import settings and Subframe metadata toggles, and Cancel and Save buttons"
+  />
+</Frame>
 
 ## Import alias
 
 Set the path prefix used for component imports in generated code.
 
-**Default:** `@/ui/components`
+**Default:** `@/ui`
 
 This determines how import statements appear in your exported code:
 
@@ -69,3 +75,13 @@ import * as SubframeCore from "@subframe/core"
   If your project has uploaded custom icons, you must use "Import as component". The string option is disabled when
   custom icons are present.
 </Info>
+
+## Import settings
+
+Import settings is in Beta. It has two toggles, **Component imports** and **Icon imports**. When you turn one on, you can set a package name, choose an import type (Named or Default), and add an optional subpath such as `components` for `@myorg/ui/components`, so generated code imports from your own package.
+
+## Subframe metadata
+
+Turn on **Subframe metadata** to include component metadata and slot attributes in your generated code. Leave it off to omit them from your exported code.
+
+Click **Save** in the **Code export settings** dialog to apply your changes.

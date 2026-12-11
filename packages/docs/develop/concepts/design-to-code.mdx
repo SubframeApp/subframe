@@ -15,7 +15,7 @@ This guide explains Subframe's design-to-code workflow in detail.
 
 As a developer, you should treat **components** and **pages** differently:
 
-- **Components** are your design system (e.g. buttons, inputs, cards). They are [synced via CLI](/develop/concepts/syncing-components) to a folder in your codebase (default: `./ui/components`). Each component syncs as a directory — a source file that Subframe generates and you don't modify, plus a wrapper `index.tsx` that you can extend (see [Component directories](/develop/upgrading/component-directories)).
+- **Components** are your design system (e.g. buttons, inputs, cards). They are [synced via CLI](/develop/concepts/syncing-components) to a folder in your codebase (default: `./src/ui/components`). Each component syncs as a directory — a source file that Subframe generates and you don't modify, plus a wrapper `index.tsx` that you can extend (see [Component directories](/develop/upgrading/component-directories)).
 - **Pages** are screens built from components. They are [exported](/design/code-mode/overview#inspecting-page-code) as copyable React code or using the MCP server and are meant to be modified after export.
 
 In a nutshell, **components are synced, pages are exported**. This is because pages are typically modified with business logic like API calls after export. If your component needs logic after syncing, see our guide on best practices for [exporting components](/develop/concepts/syncing-components).
@@ -62,7 +62,7 @@ You can also sync all design system components at once:
 
 <CliSyncAllCommand />
 
-The CLI sync command pulls `Button`, `SocialSignInButton`, and any other components into a specific folder in your codebase. By default this folder is located in the `./src/ui/components` folder but can be configured in the [project settings](/design/projects/project-settings).
+The CLI sync command pulls `Button`, `SocialSignInButton`, and any other components into a specific folder in your codebase. By default this folder is `./src/ui/components`. `init` asks where to put the `ui` folder and saves it as `directory` in `.subframe/sync.json`.
 
 ```
 src/ui/

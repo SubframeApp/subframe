@@ -14,12 +14,12 @@ Each breakpoint other than Desktop is a **max-width** breakpoint: it applies fro
 
 <Frame>
   <img
-    src="/images/editor/editor-breakpoints.png" className="w-[323px]"
-    alt="Breakpoint selector in the Inspector panel listing Desktop and Mobile with their width ranges"
+    src="/images/editor/editor-breakpoints.png" className="w-[322px]"
+    alt="The Inspector Viewport section with its more menu and the breakpoint dropdown open, Desktop 768px and up checked and Mobile 767px and below highlighted."
   />
 </Frame>
 
-Use the **Breakpoint** selector at the top of the Inspector to switch the breakpoint you're viewing and editing. Each option shows the breakpoint's device icon, name, and the width range it covers.
+Use the breakpoint selector in the **Viewport** section at the top of the Inspector panel to switch the breakpoint you're viewing and editing. Each option shows the breakpoint's device icon, name, and the width range it covers.
 
 A page's width decides its breakpoint. Picking a breakpoint for a page resizes the page to fit it, and resizing a page moves it to the breakpoint its new width falls in. For a component, the selector only changes the breakpoint you're viewing.
 
@@ -27,11 +27,10 @@ In the page editor, drag the handles on either edge of the page to change its wi
 
 ## Managing breakpoints
 
-Click the <Icon icon="ellipsis" size={16} /> button next to the **Breakpoint** selector and select **Edit breakpoints…**.
+Click the <Icon icon="ellipsis" size={16} /> button in the **Viewport** section header and select **Edit breakpoints…**.
 
-{/* TODO: Update image */}
 <Frame>
-  <img src="/images/editor/editor-breakpoints-edit.png" className="w-[306px]" alt="The Edit breakpoints popover listing Desktop at 768px and up and Mobile at 767px and below, with a + button to add a breakpoint" />
+  <img src="/images/editor/editor-breakpoints-edit.png" className="w-[625px]" alt="The Breakpoints dialog over the editor with the nested breakpoint frames diagram, a Widths row with a plus button showing its Add breakpoint tooltip, and Desktop and Mobile rows." />
 </Frame>
 
 The dialog nests each breakpoint inside the wider one it inherits from. Click a breakpoint there to jump to its row.
@@ -54,16 +53,16 @@ You can override properties at any breakpoint, on both pages and components.
 
 <Frame>
   <img
-    src="/images/design-mode/overrides.png"
-    alt="Inspector showing a breakpoint override with a pink dot indicator"
+    src="/images/design-mode/overrides.png" className="w-[406px]"
+    alt="The Inspector on the Mobile viewport with Padding, Background and Border each marked by a pink override dot and the Border dot's menu open, Reset Mobile override highlighted above Apply to all breakpoints."
   />
 </Frame>
 
-While a non-base breakpoint is active, a **Making edits to** bar appears at the top of the canvas. Use it to toggle between editing the **current** breakpoint and **All breakpoints** at once.
+While a non-base breakpoint is active, a **Making edits to** bar appears at the top of the canvas. Use it to toggle between editing the active breakpoint (for example, **Mobile**) and **All breakpoints** at once.
 
 Click the pink dot to open its menu:
 
-- **Reset override** — Remove the override and fall back to the value from a wider breakpoint.
+- **Reset Mobile override** (named after the active breakpoint) — Remove the override and fall back to the value from a wider breakpoint.
 - **Apply to all breakpoints** — Promote the overridden value to the base layer so it applies everywhere, clearing that override from every breakpoint.
 
 ## Code export

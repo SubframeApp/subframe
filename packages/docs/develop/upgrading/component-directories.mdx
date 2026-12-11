@@ -45,7 +45,7 @@ Your imports don't change. `@/ui/components/Button` resolves to the directory's 
 A per-component directory gives each component a home for everything that should live alongside it in code:
 
 - **`index.tsx`** — a natural, stable place for your own wrapping logic and wrapper components, kept separate from the source Subframe generates.
-- **`Button.md`** — component documentation describing what the component is and how it should be used.
+- **`Button.md`** — the component's design document as Markdown. The CLI syncs this file only for components that have one.
 - **In the future** — generated `.stories` files for Storybook, test files, and more.
 
 It also makes [disabling sync](/develop/concepts/syncing-components#disabling-sync) granular. `@subframe/sync-disable` works per file, so you can freeze your `index.tsx` while `Button.tsx` keeps receiving Subframe's visual updates — instead of having to freeze the whole component.

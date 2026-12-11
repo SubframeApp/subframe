@@ -21,7 +21,7 @@ The agent is for creating and updating designs. For adding interactivity and sta
 ## Getting started
 
 1. Click **New** in the sidebar to start a session
-2. Select **Subframe Agent** in the model picker, then type a prompt and press <kbd>Enter</kbd> or click the send button
+2. If you see the model picker at the bottom right of the chat box, select a model under **Subframe Agent**. Type a prompt and press <kbd>Enter</kbd> or click the send button
 3. The agent responds to your prompt in the session's chat
 
 When the agent creates a design, it opens to the right of the chat if nothing you've chosen is showing. Otherwise, open it from **In this session**. To start from a design you're viewing, see [Managing sessions](/agent/managing-sessions).
@@ -40,7 +40,13 @@ The agent chooses how to respond based on your prompt:
 
 When a choice is yours to make, like how far a redesign should move from the current look, the agent may stop and ask. Its questions appear in a card above the chat box.
 
-{/* TODO: Update image */}
+<Frame>
+  <img
+    className="w-[880px]"
+    src="/images/ask-ai/ask-user-questions-card.png"
+    alt="The agent's question card above the chat box: Which layout should the waitlist use, with List of parties selected, a Floor-plan view option, a Something else row, a Next button with its tooltip under the pointer, and the top of the message box."
+  />
+</Frame>
 
 1. Click an option, or type your own in **Something else…**
 2. Click **Next** to go to the next question
@@ -50,13 +56,12 @@ You can also send without picking an option, and the agent continues without tha
 
 ## Review designs
 
-The agent builds each page on a [canvas](/design/canvases) one section at a time, so you can watch it take shape. A page glows while the agent works on it, and alternatives are placed beside each other. Click a page's row in the chat to jump to it on the canvas.
+The agent builds each page on a [canvas](/design/canvases) one section at a time, so you can watch it take shape. A page glows while the agent works on it, and alternatives are placed beside each other. Click **Open** on a page's row in the chat to jump to it on the canvas.
 
-{/* TODO: Update image */}
 <Frame>
   <img
     src="/images/ask-ai/variation-tiles.png"
-    alt="The chat showing a tile for each of two Reservations variations, with both pages placed on the canvas below the Home page"
+    alt="A Subframe chat session beside the canvas: the agent's closing message and two Created page cards with Open buttons, and on the canvas two alternative Beit Rima reservation pages, a light Front Room page with a food photo and a dark Tatreez page."
   />
 </Frame>
 
@@ -92,7 +97,7 @@ The agent is great for generating new designs or making broad changes to your pa
 <Accordion title="How do I use the agent with components?">
   Open the component editor and ask the agent to insert elements, create variants, and refactor components.
   You can also right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions) and select
-  **Ask agent to edit...**.
+  **Ask agent to edit…**.
 </Accordion>
 
 <Accordion title="How do I undo changes?">

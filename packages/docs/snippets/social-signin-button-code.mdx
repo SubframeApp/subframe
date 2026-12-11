@@ -1,8 +1,9 @@
 ```tsx SocialSignInButton.tsx expandable
+"use client"
 import React from "react"
-import * as SubframeUtils from "../utils"
+import * as SubframeUtils from "../../utils"
 
-interface SocialSignInButtonRootProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface SocialSignInButtonRootProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   disabled?: boolean
   variant?: "facebook" | "google" | "apple"
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void

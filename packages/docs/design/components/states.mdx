@@ -14,7 +14,7 @@ Subframe supports three interaction states:
 
 - **Hover** — Mouse over (`:hover`)
 - **Active** — Mouse press (`:active`)
-- **Focused** — Keyboard focus (`:focus-visible`)
+- **Focused** — Keyboard focus (`:focus-within`)
 
 ## Creating a state
 
@@ -36,7 +36,7 @@ To remove a state override, click the pink dot to reset to the default value.
 
 ## Hover states in code
 
-If your element has a hover state, we add `cursor-pointer` in the generated code:
+When your component's default variant defines a hover state, Subframe adds `cursor-pointer` to its root element in the generated code:
 
 ```tsx
 <div className="cursor-pointer hover:bg-blue-600">Click me</div>

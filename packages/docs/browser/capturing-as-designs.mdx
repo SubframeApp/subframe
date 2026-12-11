@@ -18,7 +18,6 @@ Capture turns a page or element from the browser into an editable design on the 
 
 A captured page keeps the width of the browser tab, so it uses the [breakpoint](/design/design-mode/responsive-design) that width falls in. To change it, [resize the page](/design/canvases#resizing-pages).
 
-{/* TODO: Update video */}
 <video
   autoPlay
   muted
@@ -35,6 +34,13 @@ In [a session's chat](/agent/overview), ask the agent to capture a flow, such as
 
 While the agent uses a tab, the tab shows **Agent is using this tab**. Click **Take control** to take the tab back. The agent then stops acting in it and asks you how to continue.
 
+<Frame>
+  <img
+    src="/images/browser/capture-flow-agent-tab.png"
+    alt="Desktop app with the agent's chat on the left, where it has listed the open tabs, scrolled the page and captured Beit Rima Home, and the Beit Rima browser tab on the right outlined, with an Agent is using this tab bar and a Take control button"
+  />
+</Frame>
+
 The agent can use any site, including ones that aren't running on your computer, and fills in and submits forms to reach each state. It asks you in chat before an action it can't undo outside the page, like paying, sending a message as you, deleting data, or changing a password or sharing settings, unless you asked for that action. If a page needs you to sign in, the agent asks you to sign in in the tab or to give it credentials to enter.
 
 ## Capturing an element
@@ -43,7 +49,7 @@ Capture an element when you only need part of the page.
 
 1. Click **Inspect** in the browser toolbar
 2. Click on an element
-3. Press <kbd>Cmd</kbd> + <kbd>C</kbd> or click **Copy selection** in the Inspector panel
+3. Press <kbd>Cmd</kbd> + <kbd>C</kbd> or click **Copy selection** in the card beside the element
 4. Paste the element onto a canvas or into [the chat](/agent/giving-your-agent-context#pasting-designs-and-browser-captures)
 
 To paste the element into an existing design, select where it should go first. With nothing selected, the element lands centered on a new page.

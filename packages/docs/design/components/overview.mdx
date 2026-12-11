@@ -10,7 +10,7 @@ Components let you reuse UI across your designs.
 - **Interactive when needed** — Some components like checkboxes and accordions have built-in interaction logic using `@subframe/core`, our Radix-based headless component library. Learn more about [headless components](/develop/concepts/code-generation#headless-components).
 
 <Frame>
-  <img src="/images/components/create-component-dialog.png" className="w-[804px]" alt="The Create a new component dialog with a prompt box above the Start from a template gallery" />
+  <img src="/images/components/create-component-dialog.png" className="w-[806px]" alt="The Create a new component dialog over the Components page: a prompt box reading Describe your new component, @ for context, above the Start from a template grid beginning with Blank component" />
 </Frame>
 
 ## Importing components
@@ -130,16 +130,16 @@ export { Button, buttonVariants }
 ## Creating components from existing designs
 
 <Frame>
-  <img src="/images/components/create-component-existing.png" alt="Create a new component dialog" />
+  <img src="/images/components/create-component-existing.png" alt="The New component dialog showing a name field containing Alert, a Component properties list with toggles, a live preview of the alert, and Cancel and Create component buttons" />
 </Frame>
 
 You can create components directly from elements on a page:
 
 1. Right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions)
-2. Select **Create component**
+2. Select **Create component…**
 3. Name your component
 4. Review the suggested properties
-5. Click **Create**
+5. Click **Create component**
 
 Subframe suggests component properties based on the elements you selected.
 
@@ -227,11 +227,15 @@ The **Components** page lists every component in your project along with when ea
 
 Each component has a **Docs** tab where you can [write a design doc](/design/documents#writing-component-guidelines) with usage rules and examples for your team and the agent. Subcomponents share their parent's doc.
 
+<Frame>
+  <img src="/images/components/component-docs-tab.png" className="w-[448px]" alt="The component editor Inspector with the Docs tab selected for Button shows an agent-written design doc: an intro line, two usage rules (one primary per view; order by weight, primary last), and an embedded example snippet previewing Cancel, Reschedule, and Save buttons." />
+</Frame>
+
 1. Open the component
 2. Click the **Docs** tab at the top of the Inspector panel
 3. Click **Add doc**, or edit the existing doc
 
-{/* TODO: Update image */}
+You can also ask the agent to write the doc, which appears in the agent's chat card and opens on the component's **Docs** tab.
 
 To see the component's code, use the **Export** tab.
 
@@ -248,10 +252,10 @@ For more information, see [syncing components](/develop/concepts/syncing-compone
 
 ## Importing from another project
 
-Copy components and pages from one of your other Subframe projects into the current one. Each selection brings along the dependencies it needs to render — nested components, theme tokens, fonts, custom icons, and image assets.
+Copy components and pages from one of your other Subframe projects into the current one. **Copy from existing project…** appears in the **Import** menu only when your team has another project. Each selection brings along the dependencies it needs to render — nested components, theme tokens, fonts, custom icons, and image assets.
 
 1. Open **Components** in **Library**
-2. Click **Import** (top right) and select **Copy from existing project...**
+2. Click **Import** (top right) and select **Copy from existing project…**
 3. Pick the source project from the dropdown
 4. Browse or search the source project's components and pages — click any item to preview it on the right
 5. Check the box on each item you want, then click **Copy**

@@ -23,7 +23,7 @@ A new theme starts as a copy of your default theme. Edit its tokens to try your 
 
 Use the theme picker to switch which theme you're editing. To rename a theme, click **…** and select **Rename theme…**. To delete the theme you're editing, select **Delete current theme…**. You can't delete the default theme, and **Reset theme…** deletes every theme except the default.
 
-On the Free plan, adding a theme asks an Admin to upgrade to Pro. Teams that move to Free keep the themes they have.
+On the Free plan, choosing **New theme** opens the **Multiple themes are on Pro** dialog. It prompts you to upgrade if you're an Admin, or to ask a team admin to upgrade if you're not. Teams that move to Free keep the themes they have.
 
 ## Finding token usage
 
@@ -69,7 +69,7 @@ Subframe organizes colors into **color tokens** grouped by **folders**.
 
 **Color tokens** define individual colors for your design system. They can be used for specific UI purposes like Brand Primary, Default Background, or Neutral Border. Tokens can reference other tokens as aliases (e.g. Brand Primary → Brand 700).
 
-**Folders** group related color tokens together. Organize tokens however you want — by brand, by feature, by shade scale, or any grouping that fits your system. A default **Colors** folder holds standalone tokens.
+**Folders** group related color tokens together. Organize tokens however you want — by brand, by feature, by shade scale, or any grouping that fits your system. Color tokens not in a folder appear in an unnamed group at the top of the **Colors** section. Right-click a token and open **Move to folder** to choose a folder, or **No folder** to move it into that group.
 
 To quickly add tokens from an existing design system, see [Importing tokens](/design/theme/importing-tokens).
 
@@ -77,7 +77,7 @@ To quickly add tokens from an existing design system, see [Importing tokens](/de
 
 **New color token:**
 
-1. Click **New color** in the **Colors** section header, click a folder's **...** menu and select **New color token**, or click the **+** button at the end of a folder's token row
+1. Click **New color** in the **Colors** section header, click a folder's **...** menu and select **New color**, or click the **+** button at the end of a folder's token row
 2. Name your token descriptively: `accent-primary`, `surface-elevated`
 3. Set color via picker or reference existing token
 
@@ -100,7 +100,7 @@ Click any token to open color picker. Set a direct color value or reference anot
 Text tokens define typography styles with font family, size, weight, line height, and letter spacing.
 
 <Frame>
-  <img src="/images/theme/theme-typography.png" alt="Typography section of the theme page with a text token's popover open, showing its font, size, line height, weight, and letter spacing" />
+  <img src="/images/theme/theme-typography.png" alt="The Theme page Typography section with the Editorial H 1 text token's popover open showing font Space Grotesk, size 48, line height 48, weight 300 and letter spacing, and the Installation, Custom fonts and New text style buttons above." className="w-[960px]" />
 </Frame>
 
 ```tsx
@@ -129,6 +129,8 @@ Click the font name card at the top to select a different font family. This upda
 
 When dark mode is enabled, the font family card shows separate Light and Dark selectors so you can pair different fonts per mode.
 
+To set the theme's **Default font family** and **Default font color**, click the **Defaults** button (**…**) in the **Typography** header.
+
 ### Adding custom fonts
 
 Upload WOFF, WOFF2, TTF, or OTF font files, with support for variable fonts.
@@ -140,7 +142,7 @@ For detailed upload steps and codebase installation, see [Adding custom fonts](/
 Border tokens define composite border styles consisting of color, width, and style.
 
 <Frame>
-  <img src="/images/theme/theme-border.png" alt="Borders section of the theme page showing editing a border token" />
+  <img src="/images/theme/theme-border.png" alt="The Theme Borders section displays a grid of nine border tokens and a New border button, with Primary Border selected and its popover open showing name, color #3667CF at 100%, solid style, and width 1." className="w-[960px]" />
 </Frame>
 
 When generating code, border styles turn into explicit values for the border:
@@ -169,7 +171,7 @@ Click any border token to edit:
 Corner tokens define border radius values for consistent rounded corners.
 
 <Frame>
-  <img src="/images/theme/theme-corner.png" alt="Corners section of the theme page with the Lg corner token's popover open, showing its radius" />
+  <img src="/images/theme/theme-corner.png" alt="The Theme Corners section with the Lg corner token's popover open showing a radius of 8, and a New corner button." className="w-[960px]" />
 </Frame>
 
 ```tsx
@@ -192,7 +194,7 @@ Click any corner token to edit radius value in pixels.
 Shadow tokens define box shadows with multiple layers for depth and elevation.
 
 <Frame>
-  <img src="/images/theme/theme-shadow.png" alt="Shadows section of the theme page with the Lg shadow token's popover open, showing a drop shadow layer's offset, blur, spread, and color" />
+  <img src="/images/theme/theme-shadow.png" alt="The Theme Shadows section with the Lg shadow token's popover open showing a Drop shadow layer with X 0, Y 16, blur 32, spread 0 and color #1C1610 at 18%, and a New shadow button." className="w-[960px]" />
 </Frame>
 
 ```tsx
@@ -235,7 +237,7 @@ View and restore previous versions of your theme:
 
 1. Click **…** in the toolbar and select **Version history**
 2. Browse the timeline and select a version to preview
-3. Click **Restore** to revert to that version
+3. Click **Restore theme** to revert to that version
 
 Select **Exit version history** from the same menu to return to editing.
 

@@ -6,7 +6,6 @@ description: Keep your design system in sync between Subframe and your codebase.
 Subframe is the single source of truth for your design system. Components you build in Subframe sync directly to your codebase — same code, same behavior.
 
 <Frame caption="You can copy a component's sync command from the Export tab in Subframe.">
-  {/* TODO: Update video */}
   <video
     autoPlay
     muted
@@ -14,6 +13,7 @@ Subframe is the single source of truth for your design system. Components you bu
     playsInline
     controls
     className="mx-auto w-[400px]"
+    aria-label="The Export tab opens for the Button component in the editor, showing Sync component with an npx @subframe/cli@latest sync command whose copy icon turns into a checkmark when clicked."
     src="/videos/develop/sync-components.mp4"
   />
 </Frame>
@@ -32,7 +32,7 @@ To sync specific components:
 npx @subframe/cli@latest sync Button Alert Accordion
 ```
 
-The CLI pulls all components into your configured directory in your [project settings](/design/projects/project-settings).
+The CLI pulls all your components into the `directory` path in `.subframe/sync.json`, which `init` writes.
 
 Note that **sync is one-way** from Subframe to your codebase. Local changes to synced files will be overwritten on the next sync. If you don't want to overwrite local changes, you can [disable sync](/develop/concepts/syncing-components#disabling-sync) for the component. In the future, we'll support syncing code changes back to Subframe.
 
