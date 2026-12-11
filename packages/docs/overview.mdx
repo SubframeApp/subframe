@@ -3,17 +3,20 @@ title: Introduction
 description: Design and build web software in one place with a canvas, browser, and coding agent.
 ---
 
-Subframe is a design tool for your codebase, built on HTML and CSS. You design with the same primitives used to build the web. It brings the three tools you use to make software together in one place:
+Start a [session](/concepts#session) with **New** in the sidebar to work with your agent. Subframe is a design tool for your codebase, built on HTML and CSS. It brings three tools together:
 
 - **[Canvas](/design/overview)**: design with HTML and CSS on an infinite canvas, with first-class support for React and Tailwind when they're part of your stack
 - **[Browser](/browser/overview)**: preview your live app, edit it visually, and capture it as a design
-- **[Agent](/agent/overview)**: work with Claude Code, Codex, or Subframe AI credits across your designs, browser, and code
+- **[Agent](/agent/overview)**: work with Claude Code, Codex, or the Subframe Agent across your designs, browser, and code
+
+Your work happens in [sessions](/concepts#session), and what lasts is kept in your project's [Library](/concepts#library), shared with your team and every agent.
 
 <Note>
   Use the [desktop app](/desktop-app) to work with your local codebase, development server, and coding agent. Download
   it for macOS or Windows at [subframe.com/downloads ↗](https://subframe.com/downloads).
 </Note>
 
+{/* TODO: Update video */}
 <video
   autoPlay
   muted
@@ -29,14 +32,17 @@ Subframe is a design tool for your codebase, built on HTML and CSS. You design w
 Subframe lets you go from design to code and back. Here's a typical workflow:
 
 <Steps>
-  <Step title="Open your app">[Open your local app](/browser/previewing-your-local-app) in the built-in browser.</Step>
-  <Step title="Edit it live">[Use **Inspect**](/browser/making-live-edits) to change the running page visually.</Step>
-  <Step title="Design on the canvas">
-    [Capture the page or an element](/browser/capturing-as-designs) as an editable design and explore bigger changes on
-    the canvas.
+  <Step title="Start a session">
+    Click **New** in the sidebar, describe what you want to design or build, and send your message.
+  </Step>
+  <Step title="Work beside your design">
+    Designs the agent creates open beside the chat when nothing you chose is showing. Otherwise, open them from **In this session**. Send messages in the chat beside your design to refine it.
   </Step>
   <Step title="Ship with the agent">
     [Ask the agent to implement your design](/agent/making-code-changes) in your connected codebase.
+  </Step>
+  <Step title="Return to your work">
+    Open a session from **Recent** in the sidebar. Use **In this session** to return to its designs and chats.
   </Step>
 </Steps>
 

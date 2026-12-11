@@ -3,18 +3,18 @@ title: Overview
 description: Learn the Subframe editor interface and navigate between editing modes.
 ---
 
-The Subframe editor is where you design pages, build components, and export production-ready code. Switch between three modes depending on your task, and open agent chat from any of them.
+The Subframe editor is where you design pages, build components, and export production-ready code. Use the Inspector tabs for your task. Work with the agent in a [session](/agent/managing-sessions), with the chat beside your design.
 
 ## Editor modes
 
 <Frame>
   <img
     src="/images/editor/editor-modes.png" className="w-[304px]"
-    alt="The top of the Inspector panel with a collaborator avatar, the Share button, and the Design, Prototype, and Export tabs"
+    alt="The title row's collaborator avatar, Open full-screen preview, Share, inspector toggle, and Chat controls above the Design, Prototype, and Export tabs"
   />
 </Frame>
 
-Use the mode tabs at the top of the Inspector panel to switch between the following modes:
+Use the tabs at the top of the Inspector panel to switch between **Design**, **Prototype** (canvases only; not in the desktop app), and **Export**. Components also have a **Docs** tab.
 
 <CardGroup cols={2}>
   <Card title="Design Mode" icon="square-mouse-pointer">
@@ -28,23 +28,23 @@ Use the mode tabs at the top of the Inspector panel to switch between the follow
   </Card>
 </CardGroup>
 
-[Agent chat](/design/ask-ai/prompt-to-design) is available in every mode. Click the **Agent** button in the toolbar or press <kbd>Cmd</kbd> + <kbd>/</kbd> to open the docked panel and generate pages, components, and theme changes from a prompt.
+Start a session from **New** in the sidebar to work with [the agent](/design/ask-ai/prompt-to-design) in any mode. Ask it to generate pages, components, and theme changes from a prompt. Open a design from **In this session** to work with the chat beside it. Return to the session from **Recent**.
 
 ## Editor layout
 
-The editor consists of three main areas: left panel, canvas (center), and Inspector (right panel).
+The editor has a left panel, a canvas in the center, and an Inspector on the right. In a session, the chat sits on the left beside your design. The left panel is closed by default; click the menu icon in the title row or press <kbd>Cmd</kbd> + <kbd>0</kbd> to open it over the canvas.
 
 <Frame>
-  <img src="/images/editor/editor-layout.png" alt="Editor layout showing the left panel, canvas, and inspector" />
+  <img src="/images/editor/editor-layout.png" alt="Web session window: a narrow chat pane on the left, the Sandbox canvas in the middle with the left panel open over it showing the Library and Layers tabs, and the Inspector on the right. Labels under the window read Chat, Canvas, and Inspector." />
 </Frame>
 
 ### Left panel
 
-You have the following panels available to you:
+The left panel has two tabs:
 
-**Pages** — Switch between pages and canvases in your project.
+**Library** — Browse your project's designs, theme, components, snippets, icons, and docs.
 
-**Layers** — View and organize the element hierarchy for the current page. Select, reorder, or group elements. When editing a component, Layers also lists its [subcomponents](/design/components/subcomponents).
+**Layers** — View and organize the element hierarchy for the current page. Select, reorder, or group elements. When editing a component, Layers also lists its [subcomponents](/design/components/subcomponents). Layers opens by default while you edit a page.
 
 ### Canvas (center)
 
@@ -52,17 +52,17 @@ Your design surface where elements appear at their actual rendered size. The can
 
 Unlike infinite canvas tools, Subframe uses flexbox for layout (not absolute positioning). Elements flow and arrange using Stacks, resize responsively, and adapt to different screen sizes automatically. If you're familiar with Figma, this works similarly to auto-layout.
 
-A toolbar at the bottom of the canvas gives you quick access to actions: the **Select** tool for returning to selection (or press <kbd>V</kbd>), the **Insert** <Icon icon="plus" size={16} /> panel for browsing components and snippets, comments, and annotations.
+A toolbar at the bottom of the canvas gives you quick access to actions: the **Select** tool for returning to selection (or press <kbd>V</kbd>), the **Insert** <Icon icon="plus" size={16} /> panel for browsing components and snippets, comments, and **Annotate** (pages only).
 
 ### Inspector (right panel)
 
-This is the context-aware properties panel that changes based on editor mode and selected element. The top of the Inspector holds the **Share** button, collaborator avatars, and the mode tabs.
+This is the context-aware properties panel that changes based on editor mode and selected element. The top of the Inspector holds the mode tabs.
 
 For example, in design mode, you'll see layout, sizing, colors, backgrounds, borders, shadows, padding, overflow, and component properties. In export mode, you'll see the code for the selected element and options to export it as an image.
 
 ### Show and hide panels
 
-Press <kbd>Cmd</kbd> + <kbd>\\</kbd> to cycle through panel layouts: both panels visible, left panel collapsed, then both panels hidden. Press <kbd>Cmd</kbd> + <kbd>.</kbd> to show or hide all panels at once, including agent chat. On the web, click the panel icon <Icon icon="panel-right" size={16} /> next to the **Agent** button to show or hide the Inspector.
+Press <kbd>Cmd</kbd> + <kbd>\\</kbd> to collapse the project sidebar, press again to hide it along with the left panel and Inspector, and press a third time to restore the full layout. Toggle the **Library** and **Layers** panel with the title row's left menu icon (<kbd>Cmd</kbd> + <kbd>0</kbd>), toggle the Inspector with **Toggle inspector** (<kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>0</kbd>), or press <kbd>Cmd</kbd> + <kbd>.</kbd> to hide all panels and chat (press again to restore).
 
 ## Responsive breakpoints
 
@@ -83,10 +83,12 @@ We recommend you design for desktop first, then add overrides only where needed.
 
 ## Collaboration
 
-Multiple team members can edit simultaneously. See who's viewing or editing with avatars at the top of the Inspector panel.
+Multiple team members can edit simultaneously. See who's viewing or editing with avatars at the top right of the title row.
 
 <Frame>
-  <img src="/images/editor/editor-modes.png" className="w-[304px]" alt="The top of the Inspector panel with a collaborator avatar and the Share button" />
+  <img src="/images/editor/editor-modes.png" className="w-[304px]" alt="The title row's collaborator avatar, Open full-screen preview, Share, inspector toggle, and Chat controls above the Inspector tabs" />
 </Frame>
 
-Click the **Share** button at the top of the Inspector panel to invite team members or create view-only links. Set roles (viewer/editor) and toggle public preview access.
+Click **Share** at the top right of the title row. In the **Share** tab, invite people by email or copy a link for agents. Everyone on your team can access the item.
+
+The **Publish** tab appears only for items you can publish. Publish a page, component, or snippet, then click **Copy public preview link**. On a canvas, the tab appears once a prototype exists and lets you [publish that prototype](/design/prototype-mode/overview#sharing-prototypes). To stop sharing, click **Can view** > **Stop sharing**.

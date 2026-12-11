@@ -22,13 +22,13 @@ Here's how to connect your agent and codebase, then make a design change to your
     [Download Subframe for macOS or Windows ↗](https://subframe.com/downloads) and sign in.
   </Step>
   <Step title="Connect your agent">
-    [Connect Claude Code or Codex](/agent/connecting-an-agent) using your existing subscription.
+    [Connect Claude Code or Codex](/agent/connecting-an-agent) with your Claude or ChatGPT plan.
 
     <Frame>
       <img
         src="/images/agent/connect-agent.png"
         className="w-[884px]"
-        alt="The Agents dialog with Connect buttons for Claude Code and Codex, and the Subframe agent already connected"
+        alt="The Agents dialog with Connect buttons for Claude Code and Codex, and the Subframe Agent already connected"
       />
     </Frame>
 
@@ -40,7 +40,7 @@ Here's how to connect your agent and codebase, then make a design change to your
       <img
         src="/images/agent/codebase-connected.png"
         className="w-[428px]"
-        alt="The beit-rima repository on the main branch connected above the Agent chat message box"
+        alt="The beit-rima repository on the main branch connected above the New session composer"
       />
     </Frame>
 
@@ -51,15 +51,18 @@ Here's how to connect your agent and codebase, then make a design change to your
     <Frame>
       <img
         src="/images/browser/detected-servers.png"
-        className="w-[700px]"
-        alt="A new tab with localhost:3000 listed under Detected servers, along with its page title, repository, and branch"
+        className="w-[616px]"
+        alt="New tab with a search field, New canvas, Library, Run app, an empty In this session section, and a Servers row for localhost:3000 showing the page title Beit Rima, repository beit-rima, and branch main."
       />
     </Frame>
 
   </Step>
   <Step title="Make design changes">
-    [Use **Inspect**](/browser/making-live-edits) to edit an element on the live page, or [capture the page](/browser/capturing-as-designs) to explore bigger changes on the canvas.
+    Click **New** in the sidebar, describe the change you want, and send your message to start a session. Work with the chat beside your design.
 
+    You can also [use **Inspect**](/browser/making-live-edits) to edit an element on the live page, or [capture the page](/browser/capturing-as-designs) to explore bigger changes on the canvas.
+
+    {/* TODO: Update video */}
     <video
       autoPlay
       muted
@@ -72,6 +75,6 @@ Here's how to connect your agent and codebase, then make a design change to your
 
   </Step>
   <Step title="Ship with the agent">
-    [Ask the agent to implement your design](/agent/making-code-changes) in your codebase. Agent chat automatically includes the design or browser page you're viewing.
+    In the chat beside your design, [ask the agent to implement it](/agent/making-code-changes) in your codebase. The session's chat includes the item beside it as context. Return to the session from **Recent** and reopen its designs and chats with **In this session**.
   </Step>
 </Steps>

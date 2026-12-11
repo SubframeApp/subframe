@@ -1,0 +1,73 @@
+---
+title: Concepts
+description: How your team, projects, sessions, Library, codebase, and agents fit together.
+---
+
+A project holds sessions, where the work happens, and a Library, where what lasts is kept. Library is shared with your team and every agent. Your codebase stays on your machine.
+
+## Team
+
+Your team holds your projects, members, and plan. Everyone on the team can open every project. See [Managing team members](/admin/managing-team) and [Managing pricing and plans](/admin/pricing-and-plans).
+
+## Project
+
+A project is one product or app: its sessions, its Library, and optionally its codebase. Opening a project takes you to **New session**. See [Projects](/design/projects/overview).
+
+## Session
+
+A session is one piece of work with your agent. It has its own chats and items: canvases, pages, and, in the [desktop app](/desktop-app), browser tabs. Start one with **New** in the sidebar. **Recent** lists the sessions you started, most recent first, so you can pick one up where you left off.
+
+The sidebar lists your sessions under **Recent**, and the split view shows your chat beside your design.
+
+<Frame>
+  <img
+    src="/images/sessions/sidebar.png"
+    className="w-[228px]"
+    alt="Desktop app sidebar showing the Demo app project, beit-rima codebase, New, Library, Search, and two sessions under Recent."
+  />
+</Frame>
+
+<Frame>
+  <img
+    src="/images/editor/editor-layout.png"
+    alt="Web session window: a narrow chat pane on the left, the Sandbox canvas in the middle with the left panel open over it showing the Library and Layers tabs, and the Inspector on the right. Labels under the window read Chat, Canvas, and Inspector."
+  />
+</Frame>
+
+Your chat sits on the left, with your design beside it. Drag the divider to resize them. On the web, you see one item beside the chat. In the desktop app, each item has a tab in the title bar beside the chat tabs.
+
+**In this session** lists the designs a session created, edited, or opened, along with its chats, so you can reopen them. A design the agent creates opens beside the chat only when nothing you chose is showing; otherwise, it waits in **In this session** and, in the desktop app, in a background tab.
+
+You can ask the agent to open a design already in your project: a canvas, page, component, snippet, design doc, or the theme. The design opens beside the chat unchanged. On the web, it replaces what is showing; in the desktop app, it opens in its own tab and comes to the front.
+
+Deleting a session deletes its chats. The designs it made stay in Library. See [Managing sessions](/agent/managing-sessions).
+
+## Library
+
+Library holds your project's designs, theme, components, snippets, icons, and docs. It's shared and live for your team and every agent, on the web and in the desktop app. Open it with **Library** in the sidebar.
+
+Designs are pages on [canvases](/design/canvases). Your [theme](/design/theme/customizing-theme) and [components](/design/components/overview) make up your design system, and [docs](/design/documents) give the agent your product context.
+
+## Codebase
+
+Your codebase is your app's folder on your computer. Connect it in the desktop app so the agent can read, edit, and run your code. It stays on your machine. See [Connecting your codebase](/agent/connecting-your-codebase).
+
+A session can also work in its own worktree: its own copy of your code, on its own branch. Sessions with their own worktrees don't change each other's files, and their designs stay shared in Library.
+
+## Agents
+
+Agents do the work in a session. In the desktop app, connect Claude Code with your Claude plan or Codex with your ChatGPT plan. The Subframe Agent runs on Subframe Agent credits, on the web and in the desktop app. See [Connecting an agent](/agent/connecting-an-agent).
+
+You can also connect Subframe to Claude, ChatGPT, or Cursor. The designs they make land in your project, where you can open them and keep going. See [MCP server](/agent/mcp-server).
+
+## Web and desktop
+
+The [desktop app](/desktop-app) for macOS and Windows adds what needs your computer:
+
+|                                                      | Web | Desktop app |
+| ---------------------------------------------------- | --- | ----------- |
+| Sessions, Library, and the canvas                    | ✓   | ✓           |
+| The Subframe Agent                                   | ✓   | ✓           |
+| Claude Code or Codex on your Claude or ChatGPT plan  | –   | ✓           |
+| Your codebase and worktrees                          | –   | ✓           |
+| Browser tabs with your running app                   | –   | ✓           |

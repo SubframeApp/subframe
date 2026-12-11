@@ -1,0 +1,83 @@
+---
+title: Managing sessions
+description: Start, revisit, and track your work in sessions.
+---
+
+A [session](/concepts#session) is one piece of work with your agent. Its chats keep running while you work elsewhere.
+
+## Starting a session
+
+1. Click **New** in the sidebar, or press <kbd>Cmd</kbd> + <kbd>N</kbd> in the [desktop app](/desktop-app) (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> on the web)
+2. Describe what you want to work on
+3. Press <kbd>Enter</kbd> or click **Send**
+
+<Frame>
+  <img src="/images/sessions/new-session.png" alt="The New session screen with the sidebar's New, Library, Search, and Recent list, a composer, and New canvas and Library buttons" />
+</Frame>
+
+To design by hand instead, click **New canvas**. Sending a message from the New session screen starts a session with only the chat.
+
+## Working side by side
+
+In a session, your chat is on the left, with your design beside it on the right. Drag the divider to resize them. With no item open, you see only the chat.
+
+On the web, a session shows one item beside the chat. Use the controls in each header:
+
+- In the chat header, **Open split view** shows the session's item when the chat fills the window. **Hide chat** lets the item fill the window.
+- In the item header, **Open split view** shows the chat beside it. **Maximize** lets the item fill the window. **Close split view** returns to the chat alone. **Close** appears when the item fills the window.
+
+In the desktop app, each item opens in a title bar tab beside the chat tabs. Click **New tab** to add a tab. The title bar has **Open split view**, **Close split view**, and **Show chat**. You can also use **Show chat** or **Hide chat** in the project menu.
+
+## Starting a session from a design you're viewing
+
+Outside a session, click **Chat** at the top right of a design, canvas, Library, or theme page, or press <kbd>Cmd</kbd> + <kbd>/</kbd>. The chat is headed **New session about &lt;page&gt;** and includes that page as context. Send a message to start a session with the chat on the left beside that page.
+
+## Returning to a session
+
+**Recent** in the sidebar lists the sessions you started in this project, most recent first. Click one to pick it up where you left off.
+
+To see the designs and chats a session holds, click **In this session** <Icon icon="layout-list" size={16} />.
+
+Designs the agent creates open beside the chat only when nothing you chose is on screen. Otherwise, open them from **In this session**; in the desktop app, they also wait in a background tab. When the agent edits a design, a card in the chat opens the design.
+
+You can ask the agent to open a design already in your project: a canvas, page, component, snippet, design doc, or the theme. The design opens beside the chat unchanged. On the web, it replaces what is showing; in the desktop app, it opens in its own tab and comes to the front. **In this session** lists it along with designs the agent created or edited.
+
+## Starting another chat in a session
+
+Start another chat when you want a fresh conversation about the same work. For a separate task, start a new session.
+
+- In the desktop app, click **New chat in session** <Icon icon="message-circle-plus" size={16} /> in the title bar. Each chat opens in its own tab.
+- On the web, click the chat's name at the top of the chat and select **New chat**. The same list shows the session's other chats.
+
+## Tracking active and unread chats
+
+An animated indicator beside a session in **Recent** means its agent is still working. In a session, a dot on a chat's tab or in its list of chats marks a reply you haven't read.
+
+You can switch sessions or close the chat without stopping work in progress.
+
+## Renaming, sharing, and deleting a session
+
+Click <Icon icon="ellipsis" size={16} /> on a session in **Recent** and select:
+
+- **Rename…** to change its name. You can also double-click the name.
+- **Copy link** to copy a link that opens the session
+- **Delete…** to delete it. Its chats are deleted with it, and the designs it made stay in Library. Stop the agent before deleting a session it's working in.
+
+## Working in a worktree
+
+In the desktop app, a session can work in its own git worktree: a copy of your [connected codebase](/agent/connecting-your-codebase) on its own branch. Sessions in their own worktrees don't change each other's files, and their designs stay shared in Library. The connected folder must be a git repository.
+
+1. Click **New** in the sidebar
+2. Turn on **Worktree** above the chat box
+3. To start from another branch, click the branch name and pick one. To work in a worktree you made outside Subframe, pick it under **Existing worktrees**.
+4. Send your first message
+
+Subframe makes the worktree when you send the first message, in your repository's `.subframe/worktrees` folder, on a new `subframe/…` branch. To copy files that git ignores, such as `.env`, into new worktrees, list them in a `.worktreeinclude` file at the root of your repository.
+
+In a worktree session, click the branch name above the chat box to see the worktree's folder, then select **Open folder** to open it. While its agent isn't working, a <Icon icon="git-fork" size={16} /> icon marks a worktree session in **Recent**.
+
+Deleting a session also removes the worktree Subframe made for it. If that worktree has uncommitted files or commits that aren't on any branch, Subframe asks whether to keep it or delete it.
+
+## Getting notified when the agent responds
+
+When Subframe asks for permission to send notifications, click **Allow**.

@@ -1,6 +1,6 @@
 ---
-title: Using Agent chat
-description: Work with an AI coding agent across your designs, browser, and codebase in Subframe.
+title: Using the agent
+description: Work with an agent across your designs, browser, and codebase in Subframe.
 ---
 
 [Connect an agent](/agent/connecting-an-agent) to get started.
@@ -14,22 +14,24 @@ Use the agent to:
 - [Implement a design](/agent/making-code-changes) in your connected codebase
 - [Start your local development server](/browser/previewing-your-local-app)
 
-The agent automatically receives context from the view you're working in. You can also [add more context](/agent/giving-your-agent-context) by referencing project content, pasting designs, or attaching images and files.
+Your session's chat includes the item beside it as context. You can also [add more context](/agent/giving-your-agent-context) by referencing project content, pasting designs, or attaching images and files.
 
 To make changes to local code, first [connect your codebase](/agent/connecting-your-codebase).
 
-## Opening Agent chat
+## Starting a session
 
-In the [desktop app](/desktop-app), click **Agent** in the title bar or press <kbd>Cmd</kbd> + <kbd>/</kbd>.
+Click **New** in the sidebar, describe what you want to work on, and send it to start a [session](/concepts#session). In a session, the chat sits beside your design. Designs the agent creates open there when nothing you chose is showing. Otherwise, open them from **In this session**.
 
-A new chat suggests starter prompts. Click **Continue conversation from another agent…** to [pick up work](/agent/giving-your-agent-context#continuing-a-conversation-from-another-agent) from Claude, Codex, Cursor, or Conductor. When your codebase is connected, you also see prompts such as **Import my design system…** and **Implement a design in my app…**. **Capture every state of a flow…** has the agent [walk through a flow in the browser](/browser/capturing-as-designs#asking-the-agent-to-capture-a-flow). Click one to fill in the message, then finish it and send.
+Use **Open split view** to show the chat beside your design. On the web, **Hide chat** or **Maximize** lets the design fill the window. In the desktop app, use **Show chat** to bring the chat back. See [Working side by side](/agent/managing-sessions#working-side-by-side).
 
-Agent chat stays open as you move between designs and browser tabs. Your [chats can keep running](/agent/managing-chats) while you work elsewhere.
+A new chat suggests starter prompts. Click **Continue from another agent…** to [pick up work](/agent/giving-your-agent-context#continuing-a-conversation-from-another-agent) from Claude, Codex, Cursor, or Conductor. When your codebase is connected, you see prompts such as **Import my design system…** and **Explore design variations…**. **Implement a design in my app…** appears only when a design is selected beside the chat. **Capture every state of a flow…** uses the [desktop app's browser](/browser/capturing-as-designs#asking-the-agent-to-capture-a-flow) and doesn't need a connected codebase. Click one to fill in the message, then finish it and send.
+
+Your chats keep running while you work elsewhere. Return to a session from **Recent** in the sidebar, then use **In this session** to reopen its designs and chats. To start another chat, see [Managing sessions](/agent/managing-sessions#starting-another-chat-in-a-session).
 
 {/* TODO: Update image */}
 <Frame>
   <img
     src="/images/agent/agent-chat-beside-project.png"
-    alt="Agent chat docked beside the Home canvas in the desktop app, showing a new chat with starter prompts and the connected beit-rima codebase above the message box"
+    alt="A session in the desktop app with the chat beside the Home canvas"
   />
 </Frame>

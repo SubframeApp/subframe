@@ -33,8 +33,10 @@
     },
     "pages": [
       "overview",
+      "concepts",
       "quickstart",
       "desktop-app",
+      "what-changed",
       "faq",
       {
         "group": "Design",
@@ -134,7 +136,7 @@
           "agent/connecting-your-codebase",
           "agent/giving-your-agent-context",
           "agent/making-code-changes",
-          "agent/managing-chats",
+          "agent/managing-sessions",
           "agent/troubleshooting"
         ]
       },
@@ -238,6 +240,7 @@
     { "source": "/adding-business-logic", "destination": "/develop/concepts/syncing-components#adding-business-logic" },
     { "source": "/admin/managing-projects", "destination": "/design/projects/overview" },
     { "source": "/admin/version-history", "destination": "/design/projects/version-history" },
+    { "source": "/agent/managing-chats", "destination": "/agent/managing-sessions" },
     { "source": "/ai/export-to-bolt", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },
     { "source": "/ai/export-to-cursor", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },
     { "source": "/ai/export-to-lovable", "destination": "/design/code-mode/overview#implementing-a-page-with-an-external-agent" },
@@ -271,7 +274,6 @@
     { "source": "/articles/prototyping/creating-ai-prototypes", "destination": "/design/prototype-mode/overview" },
     { "source": "/articles/prototyping/sharing-prototypes", "destination": "/design/prototype-mode/overview#sharing-prototypes" },
     { "source": "/browser/local-app", "destination": "/browser/previewing-your-local-app" },
-    { "source": "/concepts", "destination": "/develop/concepts/design-to-code" },
     { "source": "/concepts/code-generation", "destination": "/develop/concepts/code-generation" },
     { "source": "/concepts/design-to-code", "destination": "/develop/concepts/design-to-code" },
     { "source": "/concepts/exporting-pages", "destination": "/design/code-mode/overview" },
@@ -312,7 +314,7 @@
     { "source": "/frameworks/monorepo", "destination": "/develop/frameworks/monorepo" },
     { "source": "/frameworks/nextjs", "destination": "/develop/frameworks/nextjs" },
     { "source": "/frameworks/vite", "destination": "/develop/frameworks/vite" },
-    { "source": "/get-started/concepts", "destination": "/overview" },
+    { "source": "/get-started/concepts", "destination": "/concepts" },
     { "source": "/get-started/faq", "destination": "/faq" },
     { "source": "/get-started/introduction", "destination": "/overview" },
     { "source": "/get-started/quickstart", "destination": "/quickstart" },
@@ -353,7 +355,7 @@
     { "source": "/learn/components/states", "destination": "/design/components/states" },
     { "source": "/learn/components/subcomponents", "destination": "/design/components/subcomponents" },
     { "source": "/learn/components/variants", "destination": "/design/components/variants" },
-    { "source": "/learn/concepts", "destination": "/overview" },
+    { "source": "/learn/concepts", "destination": "/concepts" },
     { "source": "/learn/design-mode", "destination": "/design/design-mode/layers" },
     { "source": "/learn/design-mode/adding-elements", "destination": "/design/design-mode/adding-elements" },
     { "source": "/learn/design-mode/comments", "destination": "/design/design-mode/comments" },
