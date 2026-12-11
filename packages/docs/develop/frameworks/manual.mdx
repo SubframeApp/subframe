@@ -30,15 +30,17 @@ my-app/
 {
   "directory": "./src/ui",
   "importAlias": "@/ui/*",
-  "projectId": "YOUR_PROJECT_ID"
+  "projectId": "YOUR_PROJECT_ID",
+  "cssType": "tailwind"
 }
 ```
 
-The file contains three settings:
+The file contains four settings:
 
 - `directory`: The directory where your Subframe components will be synced to.
 - `importAlias`: The import alias for your Subframe components.
 - `projectId`: The project ID for your Subframe project.
+- `cssType`: `tailwind` for Tailwind v3 or `tailwind-v4` for Tailwind v4.
 
 <Accordion title="Finding your project ID">
 You can find `YOUR_PROJECT_ID` in your URL in the Subframe app: `https://app.subframe.com/<YOUR_PROJECT_ID>/rest/of/url`
@@ -107,7 +109,7 @@ The Subframe CLI will look for the project settings in your `.subframe` director
 
 After syncing, Subframe creates theme configuration files. You need to import these into your Tailwind setup.
 
-You can configure which version of Tailwind CSS you're using in your [project settings](/design/projects/project-settings).
+Set `cssType` in `.subframe/sync.json` to match your project's Tailwind CSS version before you sync. Use `tailwind` for v3 (the default if missing) or `tailwind-v4` for v4.
 
 <Tabs>
 <Tab title="Tailwind v3">
@@ -126,6 +128,8 @@ module.exports = {
   presets: [require("./src/ui/tailwind.config")],
 }
 ```
+
+If your theme has dark mode, `sync` also writes `ui/theme.css`, so import it in your global CSS file.
 
 Anytime you update your theme in Subframe, you'll need to rerun sync again to update the theme in your codebase. To view the generated `tailwind.config.js` file, open **Theme** in **Library**, click **…**, and select **Export theme…**.
 

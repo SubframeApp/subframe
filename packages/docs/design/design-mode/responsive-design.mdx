@@ -12,6 +12,7 @@ Each breakpoint other than Desktop is a **max-width** breakpoint: it applies fro
 
 ## Switching breakpoints
 
+{/* TODO: Update image. The Inspector section is now titled Viewport and the selector sits above the W and H fields. */}
 <Frame>
   <img
     src="/images/editor/editor-breakpoints.png" className="w-[323px]"
@@ -19,7 +20,7 @@ Each breakpoint other than Desktop is a **max-width** breakpoint: it applies fro
   />
 </Frame>
 
-Use the **Breakpoint** selector at the top of the Inspector to switch the breakpoint you're viewing and editing. Each option shows the breakpoint's device icon, name, and the width range it covers.
+Use the breakpoint selector in the **Viewport** section at the top of the Inspector panel to switch the breakpoint you're viewing and editing. Each option shows the breakpoint's device icon, name, and the width range it covers.
 
 A page's width decides its breakpoint. Picking a breakpoint for a page resizes the page to fit it, and resizing a page moves it to the breakpoint its new width falls in. For a component, the selector only changes the breakpoint you're viewing.
 
@@ -27,7 +28,7 @@ In the page editor, drag the handles on either edge of the page to change its wi
 
 ## Managing breakpoints
 
-Click the <Icon icon="ellipsis" size={16} /> button next to the **Breakpoint** selector and select **Edit breakpoints…**.
+Click the <Icon icon="ellipsis" size={16} /> button in the **Viewport** section header and select **Edit breakpoints…**.
 
 {/* TODO: Update image */}
 <Frame>
@@ -52,6 +53,7 @@ You can override properties at any breakpoint, on both pages and components.
 3. Modify any property in the Inspector
 4. An override indicator (pink dot) appears next to the property
 
+{/* TODO: Update image. The pink dot's tooltip is Override options and it opens a menu with Reset override. */}
 <Frame>
   <img
     src="/images/design-mode/overrides.png"
@@ -59,11 +61,11 @@ You can override properties at any breakpoint, on both pages and components.
   />
 </Frame>
 
-While a non-base breakpoint is active, a **Making edits to** bar appears at the top of the canvas. Use it to toggle between editing the **current** breakpoint and **All breakpoints** at once.
+While a non-base breakpoint is active, a **Making edits to** bar appears at the top of the canvas. Use it to toggle between editing the active breakpoint (for example, **Mobile**) and **All breakpoints** at once.
 
 Click the pink dot to open its menu:
 
-- **Reset override** — Remove the override and fall back to the value from a wider breakpoint.
+- **Reset Mobile override** (named after the active breakpoint) — Remove the override and fall back to the value from a wider breakpoint.
 - **Apply to all breakpoints** — Promote the overridden value to the base layer so it applies everywhere, clearing that override from every breakpoint.
 
 ## Code export

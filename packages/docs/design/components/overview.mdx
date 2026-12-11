@@ -9,6 +9,7 @@ Components let you reuse UI across your designs.
 - **Always in sync** — When you update a component, all instances update and sync to code
 - **Interactive when needed** — Some components like checkboxes and accordions have built-in interaction logic using `@subframe/core`, our Radix-based headless component library. Learn more about [headless components](/develop/concepts/code-generation#headless-components).
 
+{/* TODO: Update image */}
 <Frame>
   <img src="/images/components/create-component-dialog.png" className="w-[804px]" alt="The Create a new component dialog with a prompt box above the Start from a template gallery" />
 </Frame>
@@ -130,16 +131,16 @@ export { Button, buttonVariants }
 ## Creating components from existing designs
 
 <Frame>
-  <img src="/images/components/create-component-existing.png" alt="Create a new component dialog" />
+  <img src="/images/components/create-component-existing.png" alt="The New component dialog showing a name field containing Alert, a Component properties list with toggles, a live preview of the alert, and Cancel and Create component buttons" />
 </Frame>
 
 You can create components directly from elements on a page:
 
 1. Right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions)
-2. Select **Create component**
+2. Select **Create component…**
 3. Name your component
 4. Review the suggested properties
-5. Click **Create**
+5. Click **Create component**
 
 Subframe suggests component properties based on the elements you selected.
 
@@ -231,6 +232,8 @@ Each component has a **Docs** tab where you can [write a design doc](/design/doc
 2. Click the **Docs** tab at the top of the Inspector panel
 3. Click **Add doc**, or edit the existing doc
 
+You can also ask the agent to write the doc, which appears in the agent's chat card and opens on the component's **Docs** tab.
+
 {/* TODO: Update image */}
 
 To see the component's code, use the **Export** tab.
@@ -248,10 +251,10 @@ For more information, see [syncing components](/develop/concepts/syncing-compone
 
 ## Importing from another project
 
-Copy components and pages from one of your other Subframe projects into the current one. Each selection brings along the dependencies it needs to render — nested components, theme tokens, fonts, custom icons, and image assets.
+Copy components and pages from one of your other Subframe projects into the current one. **Copy from existing project…** appears in the **Import** menu only when your team has another project. Each selection brings along the dependencies it needs to render — nested components, theme tokens, fonts, custom icons, and image assets.
 
 1. Open **Components** in **Library**
-2. Click **Import** (top right) and select **Copy from existing project...**
+2. Click **Import** (top right) and select **Copy from existing project…**
 3. Pick the source project from the dropdown
 4. Browse or search the source project's components and pages — click any item to preview it on the right
 5. Check the box on each item you want, then click **Copy**

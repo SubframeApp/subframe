@@ -3,12 +3,14 @@ title: Props & slots
 description: Add data and composition to your components.
 ---
 
-Properties make your components reusable by accepting different data. There are four types:
+Properties make your components reusable by accepting different data. The types are:
 
-- **Text / Number** — Simple text or numeric values
+- **Text** — Simple text values
 - **Icon** — Icon selection from available icon libraries
 - **Image** — Image URLs or uploaded files
 - **Slot** — Regions for dynamic content and composition
+
+**Enum (variant)** and **Boolean** in the **Add property** menu create [variants](/design/components/variants).
 
 When using component instances, properties can be configured in the inspector.
 
@@ -35,12 +37,12 @@ You can also create a property when [linking](/design/components/props-and-slots
 ## Linking element contents to a property
 
 <Frame>
-  <img src="/images/components/linking-to-prop.png" className="w-[343px]" alt="The Content section of a selected text layer with its property menu open, showing the children property and Create new..." />
+  <img src="/images/components/linking-to-prop.png" className="w-[343px]" alt="The Content section of a selected text layer with its property menu open, showing the children property and Create new…" />
 </Frame>
 
 1. Click on the element
 2. In inspector, click **Content** > <Icon icon="code" size={16} />
-3. Select the property or **Create new...** to create a new one
+3. Select the property or **Create new…** to create a new one
 
 ## Slots
 
@@ -67,7 +69,7 @@ Slots expose a region of your component as a prop. They're useful for:
 2. In the inspector, click **Slot** > <Icon icon="plus" size={16} />
 3. Name your slot, click **Create**
 
-You can also right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions), then select **Add slot**.
+You can also right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions), then select **Add slot…**.
 
 #### Using slots
 
