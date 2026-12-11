@@ -11,41 +11,33 @@ The [desktop app](/desktop-app) connects each Subframe project to one local fold
 
 ## Connecting a local folder
 
-1. Open Agent chat
-2. Click **Connect your codebase** above the chat box
+1. Click **New** in the sidebar
+2. Click **Connect codebase** above the chat box
 3. Select a repository, worktree, or local folder
 
 The agent can now read and edit files inside that folder and [start its development server](/browser/previewing-your-local-app).
 
-You can also connect a folder by clicking **Connect codebase** from a new browser tab.
+You can also connect a folder by clicking **Connect codebase** under the project's name in the sidebar, or from a new browser tab.
 
-Once connected, [ask the agent to make changes in your code](/agent/making-code-changes).
-
-## Starting from a starter project
-
-If you don't have a codebase yet, create a starter project instead. It is a new React app built with Vite and Tailwind CSS, with your project's components and theme already synced.
-
-1. Open Agent chat in a project with no connected codebase
-2. Click **Use a starter project**
-3. Choose where to save the new folder
-
-Subframe creates the folder and connects it to your project.
+Once connected, [ask the agent to make changes in your code](/agent/making-code-changes). To give a session its own copy of your code on a separate branch, see [Working in a worktree](/agent/managing-sessions#working-in-a-worktree).
 
 ## Checking your branch and changes
 
-The codebase bar above the chat box shows the connected repository, current branch, and the number of lines added or removed. Hover over it to see the full folder path and Git status.
+The codebase bar above the chat box shows the folder and branch the agent works in. In a session that works in your connected folder, it also shows the number of lines added or removed, and hovering over it shows the full folder path and Git status.
 
 Check this bar before sending a code change to make sure the agent is working in the right folder and branch.
 
 ## Changing the connected folder
 
-1. Click the connected codebase above the chat box
+1. Click the codebase under the project's name in the sidebar
 2. Select **Change folder...**
 3. Select the new folder
 
 ## Disconnecting the folder
 
-1. Click the connected codebase above the chat box
-2. Select **Disconnect folder**
+1. Click the codebase under the project's name in the sidebar
+2. Select **Disconnect**
 
 Disconnecting removes the agent's access to that folder. It does not delete or change any files.
+
+If sessions have worktrees in the folder, Subframe asks before you change or disconnect it. The worktrees stay where they are, and those sessions can't run until you connect the folder again.

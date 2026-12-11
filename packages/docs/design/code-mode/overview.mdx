@@ -11,7 +11,7 @@ Subframe generates high-quality React code [deterministically](/develop/concepts
 
 ## Setting up agents and your codebase
 
-Click **Connect MCP** in the **Export** tab to open **Agents** settings. You can also open it from your account menu. Use it to:
+Click **Connect MCP** in the **Export** tab to open the **Agents** dialog. You can also open it from the **Project menu** > **Agent settings**. Use it to:
 
 - Connect Claude Code, Codex, or Cursor through the [MCP server](/agent/mcp-server)
 - Set up Subframe in your codebase with the [CLI](/develop/installation)
@@ -27,6 +27,7 @@ Pages are screens built from components. After designing a page in Subframe, you
 
 To copy code for part of a page, select the elements first. The **Export** tab shows code for your selection.
 
+{/* TODO: Update video */}
 <video
   autoPlay
   muted
@@ -72,24 +73,24 @@ To copy a PNG instead, click the copy icon <Icon icon="copy" size={16} /> next t
 
 External agents can export images with the MCP server's [`export_image`](/agent/mcp-server#exporting-images) tool.
 
-## Implementing a page with Agent chat
+## Implementing a page with the agent
 
-Agent chat can implement a page directly in your connected codebase. Give it the page in any of these ways:
+The agent can implement a page directly in your connected codebase. Give it the page in any of these ways:
 
 - Open the page or its canvas, then ask the agent to implement what you are viewing
-- Select the page before opening Agent chat
+- Select the page, then send your message in your session's chat
 - Add the page to your message with an `@` reference
-- Copy the page frame and paste it into Agent chat
+- Copy the page frame and paste it into the session's chat
 
 Then ask the agent to implement the page and describe any application logic it should add.
 
-Agent chat automatically includes the page or canvas you are viewing and the page you have selected. Learn more about [giving your agent context](/agent/giving-your-agent-context).
+The chat automatically includes the page or canvas you are viewing and the page you have selected. Learn more about [giving your agent context](/agent/giving-your-agent-context).
 
 ## Implementing a page with an external agent
 
 If your team already uses an external agent connected through the [MCP server](/agent/mcp-server), copy the link under **Copy MCP link** in the **Export** tab and paste it into your agent with your implementation request.
 
-<Note>For new workflows, use Agent chat to implement the page.</Note>
+<Note>For new workflows, ask the agent to implement the page.</Note>
 
 ```text
 Implement the design at https://app.subframe.com/PROJECT_ID/design/DESIGN_ID/edit.

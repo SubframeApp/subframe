@@ -188,6 +188,8 @@ yarn dlx @subframe/cli@latest sync
 
 ## Visual content
 
+**Menus and popovers:** frame the screenshot so the control that opens a menu, popover, or dropdown is in the shot with the open menu (for example, the project menu with its house button, or the Search row with the search dialog).
+
 **Image alt text requirements:**
 - Describe the specific UI state or screen
 - Include key UI elements visible
@@ -244,12 +246,19 @@ When you retake a screenshot, keep what the old one showed: the same state, open
 ## Terminology
 
 **Consistent terms:**
-- Agent chat (replaces "Ask AI"—never use the old name)
+- Session: one piece of work with your agent. It has its own chats and tabs. Start one with **New**; the sidebar lists them under **Recent**. Never call a session a chat, thread, conversation, or task.
+- Chat: one conversation with the agent inside a session (never "Agent chat" or "Ask AI")
+- Lead with sessions: teach working with the agent as a session with the chat beside the design (start from **New**, return from **Recent** and **In this session**). The chat that opens from an editor page's **Chat** pill or Cmd+/ is secondary: describe it only as a way to start a session about the page you're viewing, on Managing sessions.
+- Library: a project's designs, theme, components, snippets, icons, and docs, shared with the team and every agent
+- Subframe Agent: the built-in agent, which runs on Subframe Agent credits ("credits" after the first mention; never "Subframe AI credits" or "AI credits")
+- Your Claude or ChatGPT plan: what Claude Code or Codex runs on (never "subscription" for these)
+- Component kit: the components and theme a new project can include (never "prebuilt", "starter", or "ready-made" in prose; quote the New project switch exactly as **Include starter component kit**)
+- Desktop app: the one label for desktop-only features
 - Design mode, Prototype mode, Export mode
 - Inspector panel, Layers panel
-- Component library
+- Design system: a project's theme and components
 - Theme
-- MCP server
+- MCP server (in developer docs; elsewhere, "connect Subframe to Claude, ChatGPT, or Cursor")
 - CLI
 - Properties, Slots
 - Stacks

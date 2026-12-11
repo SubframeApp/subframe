@@ -7,9 +7,9 @@ Your theme defines design tokens for your project. Design tokens are reusable va
 
 ## Navigating the theme page
 
-Open **Theme** under **Project** in the left sidebar, or press <kbd>Cmd</kbd> + <kbd>K</kbd> and search "Theme" or a section such as "Typography". Expand the **Theme** tab to jump to any section (Colors, Typography, Corners, Shadows, Borders).
+Open **Theme** in **Library**, or press <kbd>Cmd</kbd> + <kbd>K</kbd> and search "Theme" or a section such as "Typography". In the left panel's **Library** tab, expand **Theme** to jump to any section (Colors, Typography, Corners, Shadows, Borders).
 
-A toolbar at the top of the theme page holds **Import** and a **⋯** menu with **New theme**, **Rename theme**, **Version history**, **Export theme**, **Reset theme**, and **Add dark mode** / **Add light mode**. When dark mode is enabled, the menu shows **Remove dark mode** / **Remove light mode** instead. See [Dark mode](/develop/guides/dark-mode) for details.
+A toolbar at the top of the theme page holds the theme picker, **Import** (**Import from codebase…**, **Upload from file…**), and a **…** menu with **Add dark mode**, **Rename theme…**, **Version history**, **Export theme…**, **Reset theme…**, and **Delete current theme…**. When dark mode is on, the menu shows **Remove dark mode…** instead of **Add dark mode**. See [Dark mode](/develop/guides/dark-mode) for details.
 
 All changes save automatically and apply immediately across your project.
 
@@ -19,10 +19,9 @@ See also: [Importing tokens](/design/theme/importing-tokens), [Exporting theme](
 
 Add more themes to a project to try a different look, like a rebrand, without changing your default theme. Multiple themes are available on Pro and Custom plans.
 
-1. Click **+** next to the theme tabs at the top of the theme page, or click **⋯** and select **New theme**
-2. Edit the new theme's tokens. It starts as a copy of your default theme.
+A new theme starts as a copy of your default theme. Edit its tokens to try your changes.
 
-Click a tab to switch which theme you're editing. To rename a theme, click **⋯** and select **Rename theme**. To delete the theme you're editing, select **Delete current theme**. You can't delete the default theme, and **Reset theme** deletes every theme except the default.
+Use the theme picker to switch which theme you're editing. To rename a theme, click **…** and select **Rename theme…**. To delete the theme you're editing, select **Delete current theme…**. You can't delete the default theme, and **Reset theme…** deletes every theme except the default.
 
 On the Free plan, adding a theme asks an Admin to upgrade to Pro. Teams that move to Free keep the themes they have.
 
@@ -37,15 +36,17 @@ Check usage before renaming or deleting a token so you know what your changes wi
 <Frame>
   <img
     src="/images/theme/theme-ask-ai.png"
-    alt="The theme page's Colors section with agent chat docked on the right, its composer showing the Theme context chip"
+    alt="A session with the chat on the left beside the Theme page, the composer showing the Theme context chip"
   />
 </Frame>
 
-Use [agent chat](/design/ask-ai/prompt-to-design) to update your theme from a prompt:
+Use [the agent](/design/ask-ai/prompt-to-design) in a session to update your theme from a prompt:
 
-1. Press <kbd>Cmd</kbd> + <kbd>/</kbd> to open agent chat
-2. Describe your changes: "warmer tones, rounder corners", "make it brutalist", or "retro theme with muted colors and bold typography"
-3. Send the prompt. The agent updates colors, typography, corners, and shadows
+1. Click **New** in the sidebar to start a session, or use the session you're in
+2. In the session's chat, describe your theme changes: "warmer tones, rounder corners", "make it brutalist", or "retro theme with muted colors and bold typography"
+3. Send the prompt. The agent updates colors, typography, corners, and shadows. Open the theme from **In this session** to view it beside the chat
+
+Return to the session from **Recent** to keep working.
 
 The agent can also rename or delete tokens when the changes call for it. All component references update automatically.
 
@@ -221,7 +222,7 @@ Add multiple layers for complex shadow effects.
 
 Reset your theme to start over from an empty one:
 
-1. Click **⋯** in the toolbar and select **Reset theme…**
+1. Click **…** in the toolbar and select **Reset theme…**
 2. Click **Reset** to confirm
 
 Resetting deletes every token and removes dark mode. Designs that use a token keep the value it had in your default theme.
@@ -232,7 +233,7 @@ Resetting deletes every token and removes dark mode. Designs that use a token ke
 
 View and restore previous versions of your theme:
 
-1. Click **⋯** in the toolbar and select **Version history**
+1. Click **…** in the toolbar and select **Version history**
 2. Browse the timeline and select a version to preview
 3. Click **Restore** to revert to that version
 

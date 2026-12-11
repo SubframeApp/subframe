@@ -3,14 +3,14 @@ title: Writing design docs
 description: Use design documents to share product context, brand voice, and component guidelines with your team and AI agents.
 ---
 
-Find your project docs in **Docs** under **Project**.
+Open your project docs from **Library** > **Docs**, or from **Docs** in the left panel's **Library** tab.
 
 You need an [Admin or Editor role](/admin/managing-team#choosing-a-role) to create or edit design docs.
 
 ## Adding project context {#project-context}
 
-1. Open **Docs** under **Project** in the left sidebar
-2. Open **Design Guidelines**, or click **Create from scratch…** if you see the empty state
+1. Open **Docs** in **Library**
+2. Open **Design Guidelines**, or click **Create from scratch…** if you see the empty state. The empty state also offers **Set up from codebase…**.
 3. Describe your product, audience, and design guidelines in the document
 
 Changes save automatically. The default **Design Guidelines** doc is marked **Always read by the agent**. Use it for guidance that applies throughout your project.
@@ -22,16 +22,17 @@ Include specific instructions, such as:
 - **Design principles**: Keep the next available appointment visible and use compact tables for daily schedules
 - **Component usage**: Use dialogs for short confirmations and full pages for longer workflows
 
+{/* TODO: Update image */}
 <Frame>
   <img
     src="/images/projects/design-guidelines-doc.png"
-    alt="The Design Guidelines doc, marked Always read by the agent, open under Docs in the left sidebar with Product, Writing style, and Design principles sections"
+    alt="The Design Guidelines doc, marked Always read by the agent, open under Docs in the left panel's Library tab with Product, Writing style, and Design principles sections"
   />
 </Frame>
 
 ## Creating additional docs
 
-1. Open **Docs** and click **New**
+1. Open **Library** > **Docs** and click **New doc**
 2. Enter a descriptive title, such as “Appointment scheduling patterns”
 3. Write the guidance, using headings to separate topics
 
@@ -47,7 +48,7 @@ Type <kbd>/</kbd> in a doc to insert headings, lists, or a [snippet](/design/sni
 
 Use a component doc for rules that apply to one component, such as when to use a Toggle instead of a Checkbox.
 
-1. Open **Components** under **Project** and click the component
+1. Open **Components** in **Library** and click the component
 2. Click the **Docs** tab at the top of the Inspector panel
 3. Click **Add doc**, or edit the existing document
 4. Add usage rules and examples
@@ -56,6 +57,6 @@ Each component can have at most one design doc. Changes save automatically.
 
 ## Referencing existing designs
 
-Docs explain your intent. You can also [reference pages, components, and snippets with @](/design/ask-ai/adding-context) to give the agent examples of the result you want.
+Docs explain your intent. You can also [reference pages, components, snippets, and docs with @](/design/ask-ai/adding-context) to give the agent examples of the result you want.
 
 For external coding agents, the [Subframe MCP server](/agent/mcp-server#design-documents) provides tools to access and write design documents.

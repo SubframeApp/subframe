@@ -19,7 +19,7 @@ We recommend [importing your theme](/design/theme/importing-tokens) first so tha
 
 <Tabs>
   <Tab title="From code">
-    1. Open **Components** under **Project** in the left sidebar
+    1. Open **Components** in **Library**
 
     2. Click **New component**
 
@@ -98,7 +98,7 @@ export { Button, buttonVariants }
 
   </Tab>
   <Tab title="From Figma">
-    1. Open **Components** under **Project** in the left sidebar
+    1. Open **Components** in **Library**
     
     2. Click **New component**
     
@@ -111,22 +111,20 @@ export { Button, buttonVariants }
 
 ## Creating components using AI
 
-1. Open **Components** under **Project** in the left sidebar
+1. Open **Components** in **Library**
 2. Click **New component**
 3. Describe the component you want in the prompt
 4. Press <kbd>Enter</kbd> or click the send button — the agent will take a few minutes to create your component
 
 ## Creating components from scratch
 
-1. Open **Components** under **Project** in the left sidebar
+1. Open **Components** in **Library**
 2. Click **New component**
-3. Choose one of:
-   - Remix an existing prebuilt component
-   - Create from scratch
+3. Under **Start from a template**, pick a component from the component kit to remix, or click **Blank component**
 
 <Note>
-  Some prebuilt components are based off of Radix primitives. If you want interactive logic like checked state, you must
-  remix an existing prebuilt component.
+  Some components in the component kit are built on Radix primitives. If you want interactive logic like checked state,
+  remix one of them instead of starting from a blank component.
 </Note>
 
 ## Creating components from existing designs
@@ -149,7 +147,7 @@ Subframe suggests component properties based on the elements you selected.
 
 To edit a component:
 
-1. Open **Components** under **Project** in the left sidebar
+1. Open **Components** in **Library**
 2. Click on the component to open it in the editor
 
 To edit a component from the editor:
@@ -175,7 +173,7 @@ You can detach a component so the rendered elements are no longer linked to the 
 
 <Note>
   Components whose structure relies on tightly coupled primitives — dropdowns, selects, dialogs, drawers, charts,
-  tables, and calendars — can't be detached. The **Detach component** action is hidden for these.
+  tables, and calendars — can't be detached. The **Detach instance** action is hidden for these.
 </Note>
 
 ## Deleting components
@@ -193,27 +191,27 @@ Most deletes can't be undone with <kbd>Cmd</kbd> + <kbd>Z</kbd>. To recover a de
 
 ## Resetting components
 
-You can reset a prebuilt component to its original state, reverting any customizations you've made.
+You can reset only components from the component kit, reverting any customizations you've made.
 
-1. Right-click or press <kbd>/</kbd> to open [quick actions](/design/design-mode/quick-actions)
-2. Select **Reset to original**
+1. Open the component's **…** menu, or right-click the component
+2. Select **Reset to original…**
 3. Confirm the reset
 
-This restores the component to its default configuration from the Subframe library.
+This restores the component to its default configuration from the component kit.
 
 ## Organizing components into folders
 
 Folders group related components in your component library, for example by product area or release phase.
 
-1. Open **Components** under **Project** in the left sidebar
+1. Open **Components** in **Library**
 2. Click **New folder**
-3. Click **...** beside the new folder and select **Rename...** to name it
+3. Right-click the new folder's tile and select **Rename…** to name it
 
-To file a component, drag it onto a folder on the **Components** page or in the left sidebar. You can also click **...** beside the component, select **Move to folder**, and pick a folder. Select **No folder** to take it out.
+To file a component, drag it onto a folder on the **Components** page. You can also click **...** beside the component, select **Move to folder**, and pick a folder. Select **No folder** to take it out.
 
 Click a folder to see only its components. Components you create while a folder is open are added to it.
 
-To delete a folder, click **...** beside it and select **Delete...**.
+To delete a folder, right-click its tile and select **Delete…**. The folder's **…** menu is in its breadcrumb when the folder is open.
 
 <Warning>Deleting a folder also deletes the components inside it. To keep them, move them out first.</Warning>
 
@@ -221,9 +219,9 @@ To delete a folder, click **...** beside it and select **Delete...**.
 
 The **Components** page lists every component in your project along with when each was last edited. Use the sort control at the top of the list to change the order:
 
-- **A-Z** — Alphabetical by name (default)
-- **Recently edited** — Most recently edited first
-- **Recently created** — Most recently created first
+- **A–Z** — Alphabetical by name (default)
+- **Last edited** — Most recently edited first
+- **Last created** — Most recently created first
 
 ## Writing component docs
 
@@ -252,7 +250,7 @@ For more information, see [syncing components](/develop/concepts/syncing-compone
 
 Copy components and pages from one of your other Subframe projects into the current one. Each selection brings along the dependencies it needs to render — nested components, theme tokens, fonts, custom icons, and image assets.
 
-1. Open **Components** under **Project** in the left sidebar
+1. Open **Components** in **Library**
 2. Click **Import** (top right) and select **Copy from existing project...**
 3. Pick the source project from the dropdown
 4. Browse or search the source project's components and pages — click any item to preview it on the right
