@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "subframe",
   "displayName": "Subframe",
-  "description": "Design pages, components, and snippets in Subframe, a visual design tool built on HTML and CSS. Find inspiration in real websites and manage your theme and tokens.",
-  "version": "1.2.12",
+  "description": "Design or redesign app screens, dashboards and websites in Subframe. Review and adjust designs visually before any code is written.",
+  "version": "1.2.13",
   "logo": "assets/icon.png",
   "author": {
     "name": "Subframe"
@@ -23,8 +23,8 @@
     "frontend"
   ],
   "suggestedPrompts": [
-    "Design a landing page for a neighborhood bakery, using real landing pages for inspiration.",
-    "Create three variations of a personal finance dashboard with distinct layouts.",
-    "Design an event page with a speaker lineup, schedule, and a bold orange theme."
+    "Help me redesign a screen from my app that looks too plain. Ask me for a screenshot and what I want to improve first.",
+    "Design a mobile app flow for booking a workout class, from browsing the schedule to confirming a spot.",
+    "Show me a few design directions for an order and inventory dashboard so I can pick one before we build it."
   ]
 }
