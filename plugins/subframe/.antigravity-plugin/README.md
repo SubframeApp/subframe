@@ -16,9 +16,9 @@ Install the Subframe plugin from Antigravity’s Marketplace. Your first Subfram
 
 Try a suggested prompt:
 
-- Design a landing page for a neighborhood bakery, using real landing pages for inspiration.
-- Create three variations of a personal finance dashboard with distinct layouts.
-- Design an event page with a speaker lineup, schedule, and a bold orange theme.
+- Help me redesign a screen from my app that looks too plain. Ask me for a screenshot and what I want to improve first.
+- Design a mobile app flow for booking a workout class, from browsing the schedule to confirming a spot.
+- Show me a few design directions for an order and inventory dashboard so I can pick one before we build it.
 
 ## Learn more
 

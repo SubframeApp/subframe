@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "subframe",
-  "description": "Design pages, components, and snippets in Subframe, a visual design tool built on HTML and CSS. Find inspiration in real websites and manage your theme and tokens.",
-  "version": "1.2.12",
+  "description": "Design or redesign app screens, dashboards and websites in Subframe. Review and adjust designs visually before any code is written.",
+  "version": "1.2.13",
   "author": {
     "name": "Subframe"
   },
@@ -29,8 +29,8 @@
           "Read",
           "Write"
         ],
-        "shortDescription": "Design UI for your codebase",
-        "longDescription": "Design pages, components, and snippets in Subframe, a visual design tool built on HTML and CSS. Find inspiration in real landing pages, explore variations of a screen, update your theme, and write design documents. Read designs and their React and Tailwind code for implementation, or export designs as images or PDFs. On hosts that support it, a card in the chat opens the Subframe design canvas fullscreen for visual editing.",
+        "shortDescription": "Design apps & websites",
+        "longDescription": "Design or redesign mobile and desktop app screens, dashboards and websites that reflect your taste and don't look generic or AI-generated. Subframe is a visual design tool built on HTML and CSS. Start with inspiration from real apps and landing pages, then compare variations side by side on the design canvas in chat. All designs open fullscreen for review and visual editing on desktop and phones, so you can see and approve screens before any code is written. Subframe learns your preferences, and design documents record your decisions so new screens build on them.\n\nSubframe enables you to build a design system with code-ready headless components (Radix, shadcn, Base UI) and design tokens in a theme. The design system is a single source of truth, so new screens are designed with those same components and tokens and every screen updates when they change.\n\nA coding agent can implement designs in your codebase in any frontend stack, including React, Vue or plain HTML, styled with Tailwind or CSS. You can also export a page or component as a PNG, JPG or PDF to share the design with someone. A Subframe account is required. There is no limit on MCP tool calls for reading and editing designs.",
         "developerName": "Subframe",
         "websiteURL": "https://www.subframe.com",
         "privacyPolicyURL": "https://policies.subframe.com/privacy",
@@ -39,9 +39,9 @@
         "logo": "./assets/icon.png",
         "supportURL": "https://docs.subframe.com/faq",
         "defaultPrompt": [
-          "Design a landing page for a neighborhood bakery, using real landing pages for inspiration.",
-          "Create three variations of a personal finance dashboard with distinct layouts.",
-          "Design an event page with a speaker lineup, schedule, and a bold orange theme."
+          "Help me redesign a screen from my app that looks too plain. Ask me for a screenshot and what I want to improve first.",
+          "Design a mobile app flow for booking a workout class, from browsing the schedule to confirming a spot.",
+          "Show me a few design directions for an order and inventory dashboard so I can pick one before we build it."
         ]
       }
     }
