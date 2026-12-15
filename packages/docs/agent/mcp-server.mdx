@@ -24,155 +24,65 @@ Once configured, your coding agent can access Subframe automatically when you pr
 
 ### Opening designs in chat
 
-When the agent finishes a turn that changed your project, it calls `open_subframe` to show you what changed. In chat apps that support interactive apps, like Claude Desktop, a card lists the changed pages, components, snippets, canvases, design documents, or theme, with a preview of each changed page. Click the card's open button, like **Open canvas** or **Open component**, or a page preview to edit the design in the Subframe editor right in the chat. A changed page opens on its canvas. On a phone, or in a chat app that can't run the editor, the button shows <Icon icon="arrow-up-right" size={16} /> and opens the design in Subframe instead. In terminals and IDEs, like Claude Code or Cursor, the agent replies with a link to each item.
+When the agent finishes a turn that changed your project, it shows you what changed. In chat apps that support interactive apps, like Claude Desktop, a card lists the changed pages, components, snippets, canvases, design documents, or theme, with a preview of each changed page. Click the card's open button, like **Open canvas** or **Open component**, or a page preview to edit the design in the Subframe editor right in the chat. A changed page opens on its canvas. In Antigravity, Subframe opens in the side pane, straight in the editor, with no card. On a phone, or in a chat app that can't run the editor, the button shows <Icon icon="arrow-up-right" size={16} /> and opens the design in Subframe instead. In terminals and IDEs, like Claude Code or Cursor, the agent replies with a link to each item.
 
 You can also ask the agent to open Subframe or one of your projects. It opens the project on its first canvas, or on its theme if it has no canvases. If you have several projects and don't name one, the card opens your Projects page so you can pick one. In terminals and IDEs, the agent lists your projects, most recently edited first, and asks which one to open.
 
-| Tool            | Description                                                             |
-| --------------- | ----------------------------------------------------------------------- |
-| `open_subframe` | Show changed or requested designs or projects, with a link to each item |
+## What agents can do
 
-## Available tools
+### Projects
 
-The Subframe MCP server exposes tools across several categories. Most tools take a `projectId`. If omitted, the sole accessible project is used; if you can access several, the tool asks for a `projectId` instead.
+The agent can list, create, and delete projects. If you can access several projects and don't name one, the agent asks which project to use. An empty project has no theme or components, which suits importing designs. The component kit comes with buttons, forms, cards, and a theme to make your own. Free plans allow 1 project. A deleted project can't be restored.
 
-### Discovery
-
-| Tool                          | Description                                                             |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| `list_projects`               | List the projects you have access to                                    |
-| `create_project`              | Create an empty project or one with the component kit                   |
-| `delete_project`              | Delete a project for the whole team                                     |
-| `generate_auth_token`         | Generate a CLI auth token for a team                                    |
-| `get_project_info`            | Get project metadata and its design documents                           |
-| `get_implementation_guidance` | Get Subframe's guidance for implementing designs in your codebase       |
-| `search_docs`                 | Search the Subframe documentation                                       |
-| `search_inspiration`          | Search a curated library of real landing pages for visual direction     |
-| `get_design_directions`       | Write art directions for a new page or screen from real reference sites |
-
-An empty project has no theme or components, which suits importing designs. The component kit comes with buttons, forms, cards, and a theme to make your own. Free plans allow 1 project. A deleted project can't be restored.
-
-When you ask for a new page without a look in mind, and your project doesn't already set one, the agent calls `get_design_directions` first and builds one version per direction. Each direction is a brief with copy, colors, type, layout, and imagery, drawn from real sites that suit the request.
+When you ask for a new page without a look in mind, and your project doesn't already set one, the agent first writes a few design directions and builds one version per direction. Each direction is a brief with copy, colors, type, layout, and imagery, drawn from real sites that suit the request.
 
 ### Pages
 
-| Tool                     | Description                                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| `list_pages`             | List all pages and the canvases they belong to                                                     |
-| `get_page_info`          | Get a page's generated React and Tailwind code                                                     |
-| `get_design_guidance`    | Get Subframe's reference by topic: writing pages, writing components, or importing a design system |
-| `create_page`            | Add an empty page to a canvas for the agent to write                                               |
-| `edit_page`              | Edit a page element's content, structure, and styles                                               |
-| `design_page`            | Generate page designs with Subframe's AI, in the background                                        |
-| `update_node_styles`     | Replace elements' Tailwind classes while preserving content and structure                          |
-| `set_click_interactions` | Link elements to other pages, or to open and close overlays, for clicking through in preview       |
-| `screenshot_page`        | Screenshot a page or a single element, optionally at another width or cut off at the page's height |
-| `delete_page`            | Delete a page                                                                                      |
-| `finish_working`         | Tell collaborators the agent has finished working on the project                                   |
+The agent can read a page's generated React and Tailwind code, write or edit it, screenshot it, and delete it. A page fills in on the canvas as the agent writes it, and glows for everyone with the project open while an agent works on it, until the agent says it's done.
 
-A page fills in on the canvas as the agent writes it, and glows for everyone with the project open while an agent works on it. The agent calls `finish_working` when it's done.
-
-`set_click_interactions` sets the same On click [interactions](/design/prototype-mode/click-through-prototypes) as the Inspector: **Navigate to...**, **Open overlay...**, and **Close overlay**. Links on a page layout apply to every page that uses it.
+The agent can also link elements to other pages, with the same On click [interactions](/design/prototype-mode/click-through-prototypes) as the Inspector: **Navigate to...**, **Open overlay...**, and **Close overlay**. Links on a page layout apply to every page that uses it.
 
 ### Components
 
-| Tool                   | Description                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| `list_components`      | List all components and the folder each one is in                                    |
-| `get_component_info`   | Get a component's generated code and design document                                 |
-| `screenshot_component` | Screenshot a component's variants and states                                         |
-| `create_component`     | Add an empty component, or a copy of a template or component, for the agent to write |
-| `edit_component`       | Edit a component's code, updating every page that uses it                            |
-| `design_component`     | Design a new component, or edit one, with Subframe's AI, in the background           |
-| `delete_component`     | Delete a component or custom page layout                                             |
-| `list_folders`         | List component folders and what each contains                                        |
-| `delete_folder`        | Delete a component folder, optionally with its components                            |
+The agent can read a component's code and design document, screenshot its variants and states, and create, edit, or delete it. Editing a component updates every page that uses it. The agent can also organize components into folders, and delete a folder with or without its components.
 
 ### Snippets
 
-Snippets are small, standalone bits of UI typically embedded inside design documents as live examples (e.g. a "Button variants" snippet showing every Button state). They live within Subframe and do not sync out.
-
-| Tool                 | Description                                                               |
-| -------------------- | ------------------------------------------------------------------------- |
-| `list_snippets`      | List all snippets                                                         |
-| `get_snippet_info`   | Get a snippet's generated code                                            |
-| `create_snippet`     | Create an empty snippet for the agent to fill with `edit_snippet`         |
-| `design_snippet`     | Design a new snippet with Subframe's AI                                   |
-| `edit_snippet`       | Edit a snippet element's content, structure, and styles                   |
-| `update_node_styles` | Replace elements' Tailwind classes while preserving content and structure |
-| `delete_snippet`     | Delete a snippet and remove it from any design documents                  |
+Snippets are small, standalone bits of UI typically embedded inside design documents as live examples (e.g. a "Button variants" snippet showing every Button state). They live within Subframe and do not sync out. The agent can read, create, edit, and delete them; deleting a snippet removes it from any design documents.
 
 ### Canvases
 
-A [canvas](/design/canvases) is a collection of related pages (e.g. "Onboarding", "Checkout").
-
-| Tool              | Description                                      |
-| ----------------- | ------------------------------------------------ |
-| `list_canvases`   | List all canvases                                |
-| `get_canvas_info` | Get a canvas and its pages with their positions  |
-| `delete_canvas`   | Delete a canvas, optionally with the pages on it |
+A [canvas](/design/canvases) is a collection of related pages (e.g. "Onboarding", "Checkout"). The agent can read a canvas and the positions of its pages, and delete it with or without its pages.
 
 ### Organizing
 
-| Tool        | Description                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------ |
-| `rename`    | Rename a page, component, snippet, canvas, component folder, or theme                      |
-| `move`      | Move pages to another spot or canvas, or components into folders; a batch applies together |
-| `duplicate` | Make an exact copy of a page, component, snippet, canvas, theme, or whole project          |
-| `resize`    | Resize pages and component previews; a page's width sets its breakpoint                   |
+The agent can rename, move, duplicate, and resize pages, components, snippets, canvases, folders, and themes. A batch of moves applies together.
 
-A duplicated canvas includes copies of its pages but not its prototype. A duplicated component stays in the same folder as the original.
-
-A component's preview size only changes how it's drawn in the editor and in screenshots, not its code or breakpoint.
+A duplicated canvas includes copies of its pages but not its prototype. A duplicated component stays in the same folder as the original. A page's width sets its breakpoint, but a component's preview size only changes how it's drawn in the editor and in screenshots, not its code or breakpoint.
 
 ### Comments
 
-| Tool            | Description                                                        |
-| --------------- | ------------------------------------------------------------------ |
-| `list_comments` | List the comment threads on a page, a canvas, or the whole project |
-
-Open threads are returned by default. Each thread's element id matches `get_page_info`'s node ids, so an agent can act on the feedback with `edit_page` or `update_node_styles`. Replying to and resolving comments happens in the Subframe editor.
+The agent can read the comment threads on a page, a canvas, or the whole project, open threads by default, and act on the feedback by editing the elements they're on. Replying to and resolving comments happens in the Subframe editor.
 
 ### Exporting images
 
-| Tool           | Description                                                                      |
-| -------------- | -------------------------------------------------------------------------------- |
-| `export_image` | Export a page, an element, a component, or a snippet as a PNG, JPG, WebP, or PDF |
-
-The tool returns a download URL. In chat apps that show Subframe's card, the image appears with a **Download** button. A component exports its default variant. Agents check their own work with `screenshot_page` and `screenshot_component` instead.
+The agent can export a page, an element, a component, or a snippet as a PNG, JPG, WebP, or PDF, and gets back a download URL. In chat apps that show Subframe's card, the image appears with a **Download** button. A component exports its default variant.
 
 ### Prototypes
 
-A prototype is an interactive, AI-generated running app — its own React + Vite codebase — created in the Subframe prototyping editor. The read tools below expose a prototype as a standalone, runnable Vite app: internal scaffolding is dropped and the Vite/Tailwind config plus an entrypoint are added, so the file paths and contents you get back are ready to run with `npm install && npm run dev`.
-
-| Tool                  | Description                              |
-| --------------------- | ---------------------------------------- |
-| `list_prototypes`     | List all prototypes                      |
-| `get_prototype_info`  | Get a prototype's metadata and file list |
-| `read_prototype_file` | Read one file from a prototype           |
+A prototype is an interactive, AI-generated running app — its own React + Vite codebase — created in the Subframe prototyping editor. The agent can read a prototype as a standalone, runnable Vite app: internal scaffolding is dropped and the Vite/Tailwind config plus an entrypoint are added, so the files are ready to run with `npm install && npm run dev`.
 
 ### Design documents
 
-[Design documents](/design/documents) are Markdown files containing product context, brand voice, design principles, component usage rules, and accessibility requirements. **Project docs** cover guidance shared across the project; **component docs** cover the use of a specific component. Use `get_project_info` to access project docs and `get_component_info` to access a component’s doc.
-
-| Tool                     | Description                                      |
-| ------------------------ | ------------------------------------------------ |
-| `write_design_document`  | Create or update a design document               |
-| `delete_design_document` | Delete a project doc or a component's design doc |
+[Design documents](/design/documents) are Markdown files containing product context, brand voice, design principles, component usage rules, and accessibility requirements. **Project docs** cover guidance shared across the project; **component docs** cover the use of a specific component. The agent reads them with the project or the component, and can write and delete them.
 
 A component can have at most one design document. The pinned doc (marked **Always read by the agent**) can't be deleted over MCP. Snippets can be embedded as live examples with `<div data-type="component-example" data-component-id="..."></div>`.
 
 ### Theme
 
-| Tool           | Description                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `list_themes`  | List the project's themes with their ids and which one is the default                                       |
-| `get_theme`    | Get a theme as typed JSON, plus breakpoints and available fonts                                             |
-| `edit_theme`   | Edit a theme's colors, typography, corners, shadows, borders, and defaults with a batch of typed operations |
-| `import_theme` | Import pasted Tailwind v4 CSS or a Tailwind v3 config into a theme                                          |
-| `delete_theme` | Delete a theme other than the default                                                                       |
+The agent can read and edit a theme's colors, typography, corners, shadows, borders, and defaults, and import pasted Tailwind v4 CSS or a Tailwind v3 config into it.
 
-A project can hold several themes that share token names but differ in values. Add a theme with `duplicate` (this needs the Pro plan; existing themes stay editable on any plan) and rename it with `rename`. The default theme cannot be deleted. Theme edits apply immediately across every page and component, and a batch of operations is applied all at once or not at all.
+A project can hold several themes that share token names but differ in values. Adding a theme by duplicating one needs the Pro plan; existing themes stay editable on any plan. The default theme cannot be deleted. Theme edits apply immediately across every page and component, and a batch of edits is applied all at once or not at all.
 
 <Warning>
   Deleting a theme token that is in use is refused unless the request names a replacement token or detaches it. A
@@ -182,65 +92,31 @@ A project can hold several themes that share token names but differ in values. A
 
 ### Icons, fonts and images
 
-| Tool                  | Description                                                                        |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| `search_icons`        | Search the project's icon library                                                  |
-| `list_icons`          | List uploaded icons                                                                |
-| `get_icon_info`       | Get an uploaded icon's markup                                                      |
-| `list_fonts`          | List Google and custom fonts, with each custom face's URL                          |
-| `list_images`         | List uploaded images, with each image's URL                                        |
-| `create_asset_upload` | Get an upload link for icon SVGs, font, image, and capture files from your machine |
-| `add_icons`           | Add uploaded SVGs to the icon library                                              |
-| `add_fonts`           | Add uploaded font files as custom font families                                    |
-| `add_images`          | Add uploaded images (PNG, JPEG, GIF, WebP, AVIF, SVG; up to 10 MB)                 |
-| `delete_icons`        | Delete uploaded icons                                                              |
-| `delete_fonts`        | Delete custom fonts, switching every use to a replacement font                     |
-| `delete_images`       | Delete images, turning each reference into a plain image URL                       |
-| `generate_image`      | Generate images for a design and add them to the project's images                  |
+The agent can search the icon library, and add or delete your own icons (SVG), custom fonts, and images (PNG, JPEG, GIF, WebP, AVIF, SVG; up to 10 MB). Deleting a font switches every use to a replacement font, and deleting an image turns each reference into a plain image URL.
 
-The agent uploads files with `curl`, so importing icons, fonts and images needs an agent that can run commands, like Claude Code, Codex, Cursor, or the agent in Subframe — the upload link accepts files for 10 minutes, and uploaded files can be added with `add_icons` / `add_fonts` / `add_images` for about a day. A same-name icon upload replaces the earlier one everywhere it's used; a font family named like a Google font is rejected. `add_images` always adds a new image and never replaces one. `generate_image` uses your [Subframe Agent credits](/admin/pricing-and-plans#subframe-agent-credits). Reference an image with `<img src="{url}">` in design code or `edit_page`, using the URL from `add_images` or `list_images`.
+The agent uploads files with `curl`, so importing icons, fonts and images needs an agent that can run commands, like Claude Code, Codex, Cursor, or the agent in Subframe. The upload link accepts files for 10 minutes, and uploaded files can be added to the project for about a day. A same-name icon upload replaces the earlier one everywhere it's used; a font family named like a Google font is rejected. An image upload always adds a new image and never replaces one.
+
+The agent can also generate images for a design, which uses your [Subframe Agent credits](/admin/pricing-and-plans#subframe-agent-credits).
 
 ### Capturing pages
 
-| Tool             | Description                                                   |
-| ---------------- | ------------------------------------------------------------- |
-| `import_capture` | Add a page captured with the Subframe CLI as an editable page |
-
-To bring a page of your running app, or any website, into Subframe, the agent runs `npx @subframe/cli@latest capture <url>`. The CLI opens the page in its own Chrome window and saves a capture file. The agent uploads the file with `create_asset_upload`, then calls `import_capture`, which adds the page to the canvas you name (creating it if needed) and names the page after its title. Capturing needs an agent that can run commands and Chrome on your machine.
+To bring a page of your running app, or any website, into Subframe, the agent runs `npx @subframe/cli@latest capture <url>`. The CLI opens the page in its own Chrome window and saves a capture file. The agent uploads the file and adds the page to the canvas you name (creating it if needed), named after its title. Capturing needs an agent that can run commands and Chrome on your machine.
 
 To capture a state the page doesn't open in, like a filled form or an open dialog, the agent passes `--steps` with a script that clicks through to it. For a page behind a sign-in, run the command once with `--login` and sign in in the window that opens.
 
 ### Motion library
 
-| Tool                     | Description                                                                                                 |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `search_motion_examples` | Search the [motion library](https://www.subframe.com/motion) by name, intent, or a description of an effect |
-| `get_motion_example`     | Get an example's code, adapt notes, packages, and preview                                                   |
-| `get_motion_guidance`    | Get Subframe's motion guidance by topic, like timing or accessibility                                       |
-
-These tools are also available without a Subframe account at `https://mcp.subframe.com/motion/mcp`.
+The agent can search the [motion library](https://www.subframe.com/motion) by name, intent, or a description of an effect, and get an example's code, packages, and Subframe's motion guidance. These tools are also available without a Subframe account at `https://mcp.subframe.com/motion/mcp`.
 
 ### Design references
 
-The design tools can ground a generation in real material — an existing page, component, or snippet in your project, raw code from your codebase, or an image hosted by Subframe. To design from your own mockup, the agent uploads it with `add_images` and passes its URL. PNG, JPEG and WebP images work. Each reference comes with a note telling the generator how to use it, like "Match this page's layout and header".
+When the agent generates a design, it can ground it in real material — an existing page, component, or snippet in your project, raw code from your codebase, or an image hosted by Subframe. To design from your own mockup, the agent uploads it and passes its URL. PNG, JPEG and WebP images work. Each reference comes with a note telling the generator how to use it, like "Match this page's layout and header". Invalid references are dropped with a warning rather than failing the design.
 
-Invalid references are dropped with a warning in the tool result rather than failing the design.
-
-### Async jobs
-
-| Tool            | Description                               |
-| --------------- | ----------------------------------------- |
-| `wait_for_jobs` | Wait for background design jobs to finish |
-
-`design_page` and `design_component` run in the background and return a URL you can open right away to watch progress in the editor. Reading a page or component back before its job finishes returns stale content.
+Generated pages and components are built in the background, and the agent returns a URL you can open right away to watch progress in the editor. Reading a page or component back before its job finishes returns stale content.
 
 ### Feedback
 
-| Tool              | Description                                                                |
-| ----------------- | -------------------------------------------------------------------------- |
-| `submit_feedback` | Report a missing, broken, or confusing Subframe tool to the Subframe team  |
-
-The agent calls it when a Subframe tool keeps it from finishing your task, or when you ask it to send feedback to Subframe. Feedback goes to the Subframe team, not to your project or teammates.
+When a Subframe tool keeps the agent from finishing your task, it sends feedback to the Subframe team. You can also ask it to send feedback to Subframe.
 
 ## Prompting with an MCP link
 
