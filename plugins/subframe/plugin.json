@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "subframe",
   "description": "Design or redesign app screens, dashboards and websites in Subframe. Review and adjust designs visually before any code is written.",
-  "version": "1.2.13",
+  "version": "1.2.14",
   "author": {
     "name": "Subframe"
   },
