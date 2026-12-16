@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.6
+
+### Patch Changes
+
+- 1697851: Install `@subframe/core` with `pnpm add --ignore-workspace-root-check`, so a pnpm workspace root no longer fails with `ERR_PNPM_ADDING_TO_ROOT`.
+
 ## 1.215.5
 
 ### Patch Changes
