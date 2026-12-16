@@ -75,7 +75,8 @@ export function getInstallPackagesCommand(packageManager: PackageManager, packag
     case "bun":
       return ["bun", "add", ...packageSpecifiers]
     case "pnpm":
-      return ["pnpm", "add", ...packageSpecifiers]
+      // Without this pnpm 9 refuses to add at a workspace root (ERR_PNPM_ADDING_TO_ROOT); it doesn't change where the package goes.
+      return ["pnpm", "add", "--ignore-workspace-root-check", ...packageSpecifiers]
     case "npm":
     default:
       return ["npm", "install", ...packageSpecifiers]
