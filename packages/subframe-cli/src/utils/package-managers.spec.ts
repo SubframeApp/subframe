@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { getPackageManager } from "./package-managers"
+import { getInstallPackagesCommand, getPackageManager } from "./package-managers"
 
 describe("getPackageManager", () => {
   let root: string
@@ -41,5 +41,16 @@ describe("getPackageManager", () => {
 
   it("falls back to npm with no project signal and no user agent", async () => {
     expect(await getPackageManager(root)).toBe("npm")
+  })
+})
+
+describe("getInstallPackagesCommand", () => {
+  it("lets pnpm add at a workspace root", () => {
+    expect(getInstallPackagesCommand("pnpm", ["@subframe/core@1.0.0"])).toEqual([
+      "pnpm",
+      "add",
+      "--ignore-workspace-root-check",
+      "@subframe/core@1.0.0",
+    ])
   })
 })
