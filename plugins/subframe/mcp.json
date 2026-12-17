@@ -3,7 +3,20 @@
   "mcpServers": {
     "subframe": {
       "type": "streamable-http",
-      "url": "https://mcp.subframe.com/mcp"
+      "url": "https://mcp.subframe.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.subframe.com/oauth/authorize",
+            "tokenUrl": "https://auth.subframe.com/oauth/token",
+            "resource": "https://mcp.subframe.com/mcp",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }
