@@ -8,7 +8,7 @@
     "ts": "turbo run ts",
     "test": "turbo run test",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts",
-    "release": "npm run build-for-publish --workspace=@subframe/cli && changeset publish"
+    "release": "npm run build-for-publish --workspace=@subframe/cli --workspace=@subframe/core && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
