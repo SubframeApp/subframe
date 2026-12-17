@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import nodeFetch from "node-fetch"
 import { detect, getUserAgent } from "package-manager-detector"
+import { maxSatisfying } from "semver"
 import { agent } from "../api-endpoints"
 import { NPM_REGISTRY_URL } from "../common"
 import { HttpResponseError } from "../errors"
@@ -54,13 +55,21 @@ export async function getPackageManager(cwd: string): Promise<PackageManager> {
   }
 }
 
-export async function getLatestPackageVersion(packageName: string): Promise<string> {
+export async function getHighestPackageVersionInRange(packageName: string, range: string): Promise<string> {
   // Not built-in fetch: it ignores HTTP(S)_PROXY, which users behind a proxy rely on.
-  const response = await nodeFetch(`${NPM_REGISTRY_URL}/${packageName}/latest`, { agent })
+  // The abbreviated packument lists every published version, which `npm view pkg@range` would also have to read.
+  const response = await nodeFetch(`${NPM_REGISTRY_URL}/${packageName}`, {
+    agent,
+    headers: { Accept: "application/vnd.npm.install-v1+json" },
+  })
   if (!response.ok) {
     throw new HttpResponseError(`npm registry returned ${response.status} for ${packageName}`, response.status)
   }
-  const { version } = (await response.json()) as { version: string }
+  const { versions } = (await response.json()) as { versions: Record<string, unknown> }
+  const version = maxSatisfying(Object.keys(versions), range)
+  if (version === null) {
+    throw new Error(`No published version of ${packageName} satisfies ${range}`)
+  }
   return version
 }
 

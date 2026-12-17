@@ -1,14 +1,14 @@
 import { execa } from "execa"
 import { oraPromise } from "ora"
-import { coerce, lt } from "semver"
+import { coerce, lt, satisfies } from "semver"
 import { AUTOINSTALLED_DEPENDENCIES, COMMAND_INSTALL_KEY, COMMAND_NO_INSTALL_KEY } from "./constants"
 import { toUserErrorIfCommandNotFound } from "./errors"
 import { ask } from "./interactive"
 import {
+  getHighestPackageVersionInRange,
   getInstallCommand,
   getInstalledPackageVersion,
   getInstallPackagesCommand,
-  getLatestPackageVersion,
   getPackageManager,
   makePackageSpecifier,
 } from "./utils/package-managers"
@@ -27,21 +27,18 @@ export async function installDependencies(
 ): Promise<{ didInstall: boolean }> {
   const toInstall = new Map<string, string>()
 
-  for (const [packageName, packageVersion] of Object.entries(AUTOINSTALLED_DEPENDENCIES)) {
-    const installedVersion = await getInstalledPackageVersion(packageName, cwd).then(coerce)
-    const targetVersion = packageVersion === "latest" ? await getLatestPackageVersion(packageName) : packageVersion
+  for (const [packageName, range] of Object.entries(AUTOINSTALLED_DEPENDENCIES)) {
+    const installedVersion = coerce(await getInstalledPackageVersion(packageName, cwd))
+    const targetVersion = await getHighestPackageVersionInRange(packageName, range)
 
     if (!installedVersion) {
       toInstall.set(packageName, targetVersion)
-    } else {
-      if (installedVersion === null) {
-        toInstall.set(packageName, targetVersion)
-        continue
-      }
+      continue
+    }
 
-      if (lt(installedVersion, targetVersion)) {
-        toInstall.set(packageName, targetVersion)
-      }
+    // A customer on a version outside the range chose it, so neither upgrade nor downgrade them.
+    if (satisfies(installedVersion, range) && lt(installedVersion, targetVersion)) {
+      toInstall.set(packageName, targetVersion)
     }
   }
 
