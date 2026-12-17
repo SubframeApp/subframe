@@ -89,9 +89,9 @@ export async function startMockServer(port = 0): Promise<MockServer> {
       const key = `${req.method} ${path}`
       calls.push({ method: req.method ?? "", path, body, auth: req.headers.authorization })
 
-      const isRegistryLookup = req.method === "GET" && path.endsWith("/latest")
+      const isRegistryLookup = req.method === "GET" && path === "/@subframe/core"
       const handler =
-        routes[key] ?? defaults[key] ?? (isRegistryLookup ? () => ({ json: { version: "1.0.0" } }) : undefined)
+        routes[key] ?? defaults[key] ?? (isRegistryLookup ? () => ({ json: { versions: { "1.0.0": {} } } }) : undefined)
       if (!handler) {
         res.writeHead(404, { "Content-Type": "application/json" })
         res.end(JSON.stringify({ message: `No mock route for ${key}` }))

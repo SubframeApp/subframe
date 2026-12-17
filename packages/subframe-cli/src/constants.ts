@@ -7,9 +7,11 @@ export const SUBFRAME_AUTH_TOKEN_ENV = "SUBFRAME_AUTH_TOKEN"
 
 /**
  * Packages included in this list will be automatically installed
- * when running the CLI (if they are not already installed)
+ * when running the CLI (if they are not already installed).
+ * Values are semver ranges: the CLI installs the highest published version in the range, so a new major
+ * only reaches customers once a CLI release raises the range.
  */
-export const AUTOINSTALLED_DEPENDENCIES: Record<string, string> = { "@subframe/core": "latest" }
+export const AUTOINSTALLED_DEPENDENCIES: Record<string, string> = { "@subframe/core": "^1" }
 
 /**
  * The name of the directory that will be created in the root of the project
