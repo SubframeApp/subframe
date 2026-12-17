@@ -28,6 +28,10 @@ const sharedConfig = {
 
 export default {
   input: "src/index.ts",
+  // Matches package.json "sideEffects": false — without this, preserveModules rewrites
+  // barrel imports (e.g. the 1758-icon index) into bare side-effect imports that esbuild
+  // then warns about dropping in every consumer build.
+  treeshake: { moduleSideEffects: false },
   output: [
     {
       ...sharedConfig,

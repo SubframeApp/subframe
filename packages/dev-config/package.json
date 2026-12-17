@@ -1,0 +1,32 @@
+{
+  "name": "dev-config",
+  "version": "0.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --fix --report-unused-disable-directives --max-warnings 0",
+    "ts": "tsc --noEmit",
+    "format": "prettier --cache --loglevel warn --write .",
+    "format:ci": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "eslint": "^9",
+    "typescript": "5.8.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.72.1",
+    "eslint-config-prettier": "^9",
+    "eslint-import-resolver-typescript": "^3.10.1",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^5",
+    "eslint-plugin-simple-import-sort": "^10.0.0",
+    "eslint-plugin-turbo": "2.11.10",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^15"
+  }
+}

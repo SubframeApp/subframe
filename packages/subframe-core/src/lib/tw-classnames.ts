@@ -1,7 +1,12 @@
 import classNames from "classnames"
 import { createTailwindMerge, getDefaultConfig } from "tailwind-merge"
 
-export function createTwClassNames(subframeFontMixins: string[]) {
+// An interface, not a type alias: declaration emit inlines aliases into index.d.ts, where `typeof classNames` has no import.
+export interface TwClassNames {
+  (...args: Parameters<typeof classNames>): string
+}
+
+export function createTwClassNames(subframeFontMixins: string[]): TwClassNames {
   const customTWMerge = createTailwindMerge(() => {
     const defaultConfig = getDefaultConfig()
 
@@ -34,7 +39,7 @@ export function createTwClassNames(subframeFontMixins: string[]) {
     }
   })
 
-  return (...args: Parameters<typeof classNames>) => customTWMerge(classNames(...args))
+  return (...args) => customTWMerge(classNames(...args))
 }
 
 // TODO: Remove. Going forward this is generated into a utils.ts file.

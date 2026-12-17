@@ -63,7 +63,7 @@ export function useChartContext() {
 }
 
 interface Props extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
-  children: (args: { width: number; height: number }) => React.ReactElement
+  children: (args: { width: number; height: number }) => React.JSX.Element
 }
 
 export const AutoSizedChartWrapper = React.forwardRef<HTMLDivElement, Props>(function AutoSizedChartWrapper(

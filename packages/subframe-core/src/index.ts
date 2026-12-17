@@ -71,8 +71,11 @@ export * from "./assets/icons/final"
 /**
  * Finally, create our default export using the imported values
  */
-const SubframeCore = {
-  ...Icons,
+/**
+ * @deprecated Use `import * as SubframeCore from "@subframe/core"` or named imports. The default export holds every
+ * icon and component, so bundlers that keep it ship all of the package.
+ */
+const SubframeCore = /*#__PURE__*/ Object.assign({}, Icons, {
   RadioGroup,
   Checkbox,
   Popover,
@@ -110,6 +113,6 @@ const SubframeCore = {
   TypescriptHelpers,
   createTwClassNames,
   twClassNames,
-}
+})
 
 export default SubframeCore

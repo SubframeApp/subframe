@@ -29,43 +29,42 @@
     "build": "rm -rf dist/ && rollup -c --bundleConfigAsCjs",
     "build:icons": "npx @svgr/cli --expand-props none --icon --typescript --filename-case kebab --template icon-template.js -d ./src/assets/icons/final ./src/assets/icons/raw --no-svgo",
     "dev": "rollup -c --bundleConfigAsCjs --watch",
-    "update-version": "npm version minor",
     "build-for-publish": "npm run build",
-    "publish-to-npm": "npm publish --access public",
-    "minor-publish": "npm run build && npm version minor && npm publish --access public",
     "ts": "tsc --noEmit",
     "ts:watch": "tsc --watch --incremental --noEmit",
+    "lint": "eslint src/ --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint --fix src/ --report-unused-disable-directives --max-warnings 0",
     "test": "vitest run",
     "test:watch": "vitest watch",
-    "lint": "eslint src/ --report-unused-disable-directives --max-warnings 0",
-    "lint:fix": "eslint --fix src/ --report-unused-disable-directives --max-warnings 0"
+    "format": "prettier --cache --loglevel warn --write .",
+    "format:ci": "prettier --check ."
   },
   "author": "Irvin Zhan",
   "license": "MIT",
   "devDependencies": {
-    "@rollup/plugin-commonjs": "25.0.7",
-    "@rollup/plugin-node-resolve": "15.2.3",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@rollup/plugin-commonjs": "25.0.8",
+    "@rollup/plugin-node-resolve": "15.3.1",
+    "@types/react": "^19.3.0",
+    "dev-config": "*",
     "eslint": "^9",
-    "eslint-config-custom": "*",
-    "postcss": "8.5.26",
-    "rollup": "4.62.4",
+    "postcss": "8.5.32",
+    "rollup": "4.65.1",
     "rollup-plugin-peer-deps-external": "^2.2.4",
     "rollup-plugin-postcss": "4.0.2",
     "rollup-plugin-preserve-directives": "0.4.0",
     "rollup-plugin-typescript2": "0.36.0",
+    "sonner": "^1.7.4",
     "typescript": "5.8.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "react-day-picker": "^9.0.4",
-    "react-virtualized-auto-sizer": "^1.0.25",
+    "react-virtualized-auto-sizer": "1.0.25",
     "recharts": "^2.15.1",
-    "tailwind-merge": "^2.3.0"
+    "tailwind-merge": "^2.6.1"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.62.4"
+    "@rollup/rollup-linux-x64-gnu": "4.65.1"
   },
   "peerDependencies": {
     "@radix-ui/react-checkbox": "^1.1.2",
