@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.7
+
+### Patch Changes
+
+- 6ce0603: The CLI now only installs or updates `@subframe/core` within version 1, so a future major release of `@subframe/core` can't be pulled into your project by `subframe sync` or `subframe init`. Projects already on a newer major are left as they are.
+
 ## 1.215.6
 
 ### Patch Changes
