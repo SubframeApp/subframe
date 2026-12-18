@@ -69,10 +69,10 @@ In the desktop app, a session can work in its own git worktree: a copy of your [
 
 1. Click **New** in the sidebar
 2. Turn on **Worktree** above the chat box
-3. To start from another branch, click the branch name and pick one. To work in a worktree you made outside Subframe, pick it under **Existing worktrees**.
+3. A new worktree starts from your repository's default branch. To start from another branch, click the branch name and pick one. To work in a worktree you made outside Subframe, pick it under **Existing worktrees**.
 4. Send your first message
 
-Subframe makes the worktree when you send the first message, in your repository's `.subframe/worktrees` folder, on a new `subframe/…` branch. To copy files that git ignores, such as `.env`, into new worktrees, list them in a `.worktreeinclude` file at the root of your repository.
+Subframe makes the worktree when you send the first message, in your repository's `.subframe/worktrees` folder, on a new `subframe/…` branch. If your local copy of the starting branch is behind origin's, the worktree starts from origin's copy. To copy files that git ignores, such as `.env`, into new worktrees, list them in a `.worktreeinclude` file at the root of your repository.
 
 In a worktree session, click the branch name above the chat box to see the worktree's folder, then select **Open folder** to open it. While its agent isn't working, a <Icon icon="git-fork" size={16} /> icon marks a worktree session in **Recent**.
 
