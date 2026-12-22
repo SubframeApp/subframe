@@ -1,19 +1,28 @@
 import classNames from "classnames"
-import { createTailwindMerge, getDefaultConfig } from "tailwind-merge"
+import { createTailwindMerge, getDefaultConfig, validators } from "tailwind-merge"
 
 // An interface, not a type alias: declaration emit inlines aliases into index.d.ts, where `typeof classNames` has no import.
 export interface TwClassNames {
   (...args: Parameters<typeof classNames>): string
 }
 
-export function createTwClassNames(subframeFontMixins: string[]): TwClassNames {
+/**
+ * Takes the class names of the theme's own fonts and shadows, such as `text-body` and `shadow-card`. Without them they
+ * would count as a text color and a shadow color. Corners need no list, since every `rounded-*` class is one.
+ */
+export function createTwClassNames(subframeFontMixins: string[], subframeShadows: string[] = []): TwClassNames {
   const customTWMerge = createTailwindMerge(() => {
     const defaultConfig = getDefaultConfig()
 
     return {
       ...defaultConfig,
+      theme: {
+        ...defaultConfig.theme,
+        borderRadius: [...defaultConfig.theme.borderRadius, validators.isAny],
+      },
       classGroups: {
         ...defaultConfig.classGroups,
+        shadow: [...defaultConfig.classGroups.shadow, ...subframeShadows],
         // "subframe-colors": [{ text: [isTextColor] }],
         "subframe-font-mixins": subframeFontMixins,
         // "font-size": [{ text: [isFontStyle] }, ...defaultConfig.classGroups["font-size"]],

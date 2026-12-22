@@ -191,4 +191,51 @@ describe("twClassNames", () => {
       })
     })
   })
+
+  describe("corners", () => {
+    it("the last corner wins, whatever its token is called", () => {
+      expect(twClassNames("rounded-medium", "rounded-large")).toBe("rounded-large")
+      expect(twClassNames("rounded-large", "rounded-medium")).toBe("rounded-medium")
+      expect(twClassNames("rounded-call-to-action", "rounded-none")).toBe("rounded-none")
+      expect(twClassNames("rounded-md", "rounded-call-to-action")).toBe("rounded-call-to-action")
+      expect(twClassNames("rounded-[12px]", "rounded-large")).toBe("rounded-large")
+      expect(twClassNames("rounded", "rounded-large")).toBe("rounded-large")
+    })
+
+    it("a token on one side only replaces that side", () => {
+      expect(twClassNames("rounded-large", "rounded-t-small")).toBe("rounded-large rounded-t-small")
+      expect(twClassNames("rounded-t-large rounded-b-large", "rounded-t-small")).toBe("rounded-b-large rounded-t-small")
+      expect(twClassNames("rounded-tl-small", "rounded-t-large")).toBe("rounded-t-large")
+      expect(twClassNames("rounded-t-small", "rounded-large")).toBe("rounded-large")
+    })
+
+    it("only replaces a corner of the same variant", () => {
+      expect(twClassNames("rounded-medium hover:rounded-large", "hover:rounded-small")).toBe(
+        "rounded-medium hover:rounded-small",
+      )
+    })
+  })
+
+  describe("shadows", () => {
+    const withShadows = createTwClassNames([], ["shadow-medium", "shadow-large", "shadow-soft-blue"])
+
+    it("the last of the theme's shadows wins", () => {
+      expect(withShadows("shadow-medium", "shadow-large")).toBe("shadow-large")
+      expect(withShadows("shadow-medium", "shadow-none")).toBe("shadow-none")
+      expect(withShadows("shadow-none", "shadow-soft-blue")).toBe("shadow-soft-blue")
+      expect(withShadows("shadow-lg", "shadow-medium")).toBe("shadow-medium")
+      expect(withShadows("hover:shadow-medium", "hover:shadow-none")).toBe("hover:shadow-none")
+    })
+
+    it("a shadow color recolors one of the theme's shadows instead of replacing it", () => {
+      expect(withShadows("shadow-medium", "shadow-red-400")).toBe("shadow-medium shadow-red-400")
+      expect(withShadows("shadow-medium shadow-red-400", "shadow-large")).toBe("shadow-red-400 shadow-large")
+      expect(withShadows("shadow-soft-blue", "shadow-soft-blue-500")).toBe("shadow-soft-blue shadow-soft-blue-500")
+    })
+
+    it("still merges Tailwind's own shadows for code generated without a list", () => {
+      expect(twClassNames("shadow-md", "shadow-none")).toBe("shadow-none")
+      expect(twClassNames("shadow-md", "shadow-red-400")).toBe("shadow-md shadow-red-400")
+    })
+  })
 })
