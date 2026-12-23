@@ -23,12 +23,13 @@ Use the breakpoint selector in the **Viewport** section at the top of the Inspec
 
 A page's width decides its breakpoint. Picking a breakpoint for a page resizes the page to fit it, and resizing a page moves it to the breakpoint its new width falls in. For a component, the selector only changes the breakpoint you're viewing.
 
-In the page editor, drag the handles on either edge of the page to change its width. A label by the pointer shows the width and its breakpoint. When you select the page itself, set its exact size with **W** and **H** under the selector.
+In the page editor, drag the handles on either edge of the page to change its width. A label by the pointer shows the width and its breakpoint. Double-click a handle to return the page to the width it opened at. When you select the page itself, set its exact size with **W** and **H** under the selector.
 
 ## Managing breakpoints
 
 Click the <Icon icon="ellipsis" size={16} /> button in the **Viewport** section header and select **Edit breakpoints…**.
 
+{/* TODO: Update image */}
 <Frame>
   <img src="/images/editor/editor-breakpoints-edit.png" className="w-[625px]" alt="The Breakpoints dialog over the editor with the nested breakpoint frames diagram, a Widths row with a plus button showing its Add breakpoint tooltip, and Desktop and Mobile rows." />
 </Frame>
@@ -40,7 +41,7 @@ The dialog nests each breakpoint inside the wider one it inherits from. Click a 
 - **Set width** — Edit the width field to change the max width a breakpoint covers. Press <kbd>↑</kbd> or <kbd>↓</kbd> to change it by 1px. Breakpoints are at least 200px wide.
 - **Delete** — Open the row's <Icon icon="ellipsis" size={16} /> menu and select **Delete…**.
 
-The base **Desktop** breakpoint can't be deleted, and its width range is derived from your other breakpoints.
+The base **Desktop** breakpoint can't be deleted. Its width field sets the min width it starts at, which moves your widest other breakpoint to end 1px below it.
 
 ## Creating breakpoint overrides
 
