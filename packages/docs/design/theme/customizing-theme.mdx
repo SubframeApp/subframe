@@ -168,7 +168,7 @@ Click any border token to edit:
 
 ## Corners
 
-Corner tokens define border radius values for consistent rounded corners.
+Corner tokens define border radius values for consistent rounded corners. Each one exports as a `rounded-` class named after the token.
 
 <Frame>
   <img src="/images/theme/theme-corner.png" alt="The Theme Corners section with the Lg corner token's popover open showing a radius of 8, and a New corner button." className="w-[960px]" />
@@ -191,14 +191,14 @@ Click any corner token to edit radius value in pixels.
 
 ## Shadows
 
-Shadow tokens define box shadows with multiple layers for depth and elevation.
+Shadow tokens define box shadows with multiple layers for depth and elevation. Each one exports as a `shadow-` class named after the token.
 
 <Frame>
   <img src="/images/theme/theme-shadow.png" alt="The Theme Shadows section with the Lg shadow token's popover open showing a Drop shadow layer with X 0, Y 16, blur 32, spread 0 and color #1C1610 at 18%, and a New shadow button." className="w-[960px]" />
 </Frame>
 
 ```tsx
-<div className="shadow-sm">Element with small shadow</div>
+<div className="shadow-small">Element with small shadow</div>
 ```
 
 ### Creating shadow tokens
