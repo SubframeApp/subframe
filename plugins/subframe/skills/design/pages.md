@@ -7,7 +7,7 @@ Subframe parses page code, React + Tailwind JSX, into its design model, so anyth
 - To redesign one of its screens, bring it in with import_capture or work from its source. Keep its real content; if the screen was never designed, take the look from the rest of the app.
 - For a new screen, start from the closest existing one and the theme files.
 - If the project lacks the app's theme or components, bring in what this screen needs (get_design_guidance's import topic covers how) and offer the rest afterwards.
-- Call get_design_directions only when the user wants a new look, and search_inspiration only when they ask for inspiration or examples.
+- Call search_inspiration only when the user asks for inspiration or examples.
 - A design request changes Subframe, not code. Reading code for context is not permission to modify it. Change both only when the user asks for both.
 
 ## Before you finish
