@@ -17,7 +17,7 @@ For bringing the app's design system into Subframe, read get_design_guidance's i
 
 ## Retrieve only needed code
 
-Fetch get_page_info once per page; use `files[].fileName` and `files[].contents`. Keep export defaults; editor metadata and node IDs are unnecessary. Resolve exported imports against local aliases.
+Fetch get_page_info once per page; use `files[].fileName` and `files[].contents`. Keep export defaults; editor metadata and node IDs are unnecessary. Resolve exported imports against local aliases. `On click` comments in the page code show where elements link. For links in shared navigation, read the page's layout component with get_component_info.
 
 For Subframe-owned components, use `npx @subframe/cli@latest sync Button Alert` with the required names. Named sync includes dependencies and uploaded icons; inspect their changes. Avoid bare sync, which syncs everything. Refresh existing components only for a requested design update. Read local APIs instead of fetching component code already on disk.
 
@@ -39,7 +39,7 @@ Preserve the app's routing, layout, and server/client conventions. Match variant
 
 Leave generated component files untouched. Put custom logic in the component's `index.tsx` wrapper with `// @subframe/sync-disable` so sync preserves it; keep the generated component beside it. Merge updates manually into disabled files. Create a missing page-only uploaded icon module from get_icon_info rather than syncing the whole library.
 
-Replace placeholders with real data. Wire navigation, forms, dialogs, validation, and loading, empty, and error states. If the user supplies a prototype for behavior, read relevant files with read_prototype_file; translate its behavior without adopting its mock scaffold.
+Replace placeholders with real data. Replace each `On click` comment with the app's own route or overlay. Wire forms, dialogs, validation, and loading, empty, and error states. If the user supplies a prototype for behavior, read relevant files with read_prototype_file; translate its behavior without adopting its mock scaffold.
 
 For motion, use search_motion_examples, get_motion_example, and get_motion_guidance.
 
