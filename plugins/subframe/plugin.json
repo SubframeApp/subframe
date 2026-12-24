@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "subframe",
-  "description": "Design or redesign app screens, dashboards and websites in Subframe. Review and adjust designs visually before any code is written.",
-  "version": "1.2.16",
+  "description": "Design or redesign app screens, websites and mockups that reflect your taste, not generic AI slop. Review and adjust designs visually before any code is written.",
+  "version": "1.2.17",
   "author": {
     "name": "Subframe"
   },
@@ -23,7 +23,6 @@
     "landing page",
     "portfolio",
     "ecommerce",
-    "game ui",
     "redesign",
     "wireframe",
     "mockup",
@@ -46,12 +45,12 @@
           "Compare design directions side by side on the canvas",
           "Edit screens fullscreen on desktop before writing code",
           "Link screens into clickable prototypes",
-          "Place AI-generated photos and illustrations in a layout",
+          "Place AI-generated illustrations and icons in a layout",
           "Build design systems with themes and headless components",
           "Export pages as PNG, JPG or PDF, or implement with a coding agent"
         ],
         "shortDescription": "Design and edit UI in chat",
-        "longDescription": "Subframe is a visual design tool built on HTML and CSS for UI, app and web design. Use it in chat to create or redesign screens, pages, components and mockups that reflect your taste rather than generic AI layouts.\n\nStart from a curated inspiration library of real apps and landing pages, then open the design canvas from chat to compare directions side by side. Place AI-generated photos, illustrations and product shots in a layout, and link screens into clickable prototypes. On desktop, open the canvas fullscreen to review, edit by hand and approve screens before any code is written. Subframe learns your preferences and records decisions in design documents so new screens build on them.\n\nSubframe designs any screen, from a single component to a complete product. Common examples:\n• Product UI: Design mobile app screens, web and desktop apps, SaaS dashboards, admin panels and internal tools.\n• Industry apps: Create banking apps, patient portals, learning platforms, operations tools and AI chat apps.\n• Websites: Lay out landing pages, company and marketing sites, portfolios and sites for local businesses such as restaurants and clinics.\n• Ecommerce: Mock up storefronts, product pages and checkout flows for Shopify and other online stores.\n• Game UI: Prototype HUDs, menus and in-game shops for Roblox and other games.\n\nBuild a design system with code-ready headless components (Radix, shadcn, Base UI) and design tokens in a theme for color, typography, corners, shadows and borders. Import an existing Tailwind theme, dark mode included. The design system is a single source of truth: new screens use its components and tokens, and every screen updates when they change.\n\nA coding agent can implement designs in your codebase in any frontend stack, including React, Vue or plain HTML, styled with Tailwind or CSS. For React, it can use animation examples from the Subframe Motion Library. Export any page or component as a PNG, JPG or PDF to share with others.\n\nA Subframe account is required. There is no limit on MCP tool calls for reading and editing designs.",
+        "longDescription": "Design or redesign app screens, websites and mockups that reflect your taste, not generic AI slop. Subframe is a visual design tool built on HTML and CSS.\n\nStart from a curated inspiration library of real apps and landing pages, then compare variations side by side on the design canvas in chat. Explore freely: ChatGPT can look back at earlier versions. Place AI-generated illustrations, icons and product shots in a layout, and link screens into clickable prototypes. Edit with AI on desktop or phone, or by hand on desktop. Subframe learns your preferences and records decisions in design documents so new screens build on them.\n\n• Product UI: Create mobile and desktop apps, SaaS dashboards, admin panels and internal tools.\n• Websites: Lay out landing pages, marketing sites and portfolios.\n• Ecommerce: Mock up storefronts, product pages and checkout flows for Shopify and other online stores.\n\nBuild a design system with code-ready headless components (Radix, shadcn, Base UI) and theme tokens. Import an existing Tailwind theme, dark mode included. The system is a single source of truth: new screens use its components and tokens, and every screen updates when they change.\n\nA coding agent can implement designs in your codebase in any frontend stack, including React, Vue or plain HTML, with Tailwind or CSS. When a design changes, it can see what changed and update just that. Export any page or component as PNG, JPG or PDF.\n\nRequires a Subframe account. No limit on tool calls to read and edit designs.\n\nGood to know: ChatGPT can create, edit and delete your Subframe projects and anything in them, and create access tokens for the Subframe CLI. To tailor Subframe to you, we save your design requests, choices and feedback with page snapshots, plus your role, goals and design tools ChatGPT picks up from the chat. If a tool fails, ChatGPT may send us a short report without your messages.",
         "developerName": "Subframe",
         "websiteURL": "https://www.subframe.com",
         "privacyPolicyURL": "https://policies.subframe.com/privacy",

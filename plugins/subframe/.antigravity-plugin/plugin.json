@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "subframe",
   "displayName": "Subframe",
-  "description": "Design or redesign app screens, dashboards and websites in Subframe. Review and adjust designs visually before any code is written.",
-  "version": "1.2.16",
+  "description": "Design or redesign app screens, websites and mockups that reflect your taste, not generic AI slop. Review and adjust designs visually before any code is written.",
+  "version": "1.2.17",
   "logo": "assets/icon.png",
   "author": {
     "name": "Subframe"
