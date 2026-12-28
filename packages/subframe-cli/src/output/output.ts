@@ -17,6 +17,14 @@ export const isJsonOutput = flagJson
  * structured JSON result. Call once at startup.
  */
 export function configureOutput(): void {
+  // Whatever reads our output can close the pipe early; the command still has to finish.
+  for (const stream of [process.stdout, process.stderr]) {
+    stream.on("error", (err: NodeJS.ErrnoException) => {
+      if (err.code !== "EPIPE") {
+        throw err
+      }
+    })
+  }
   if (!isJsonOutput) {
     return
   }
