@@ -3,6 +3,7 @@ import { mkdtempSync } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
+import { text } from "node:stream/consumers"
 import { afterAll, afterEach, beforeAll } from "vitest"
 import { MockServer, startMockServer } from "./mock-server"
 
@@ -47,6 +48,8 @@ export interface RunOptions {
   home?: string
   /** Extra env vars. */
   env?: Record<string, string>
+  /** Close the read end of stdout at once, like a reader that exits early. */
+  closeStdout?: boolean
 }
 
 /**
@@ -98,19 +101,28 @@ export async function runCli(args: string[], options: RunOptions): Promise<CliRe
     ...options.env,
   }
 
-  const result = await execa("node", [CLI_BIN, ...args, "--dev"], {
+  const subprocess = execa("node", [CLI_BIN, ...args, "--dev"], {
     cwd: options.cwd,
     env,
     extendEnv: true,
     reject: false,
     stdin: "ignore", // non-TTY: prompts must not block
     timeout: 20_000,
+    // Buffering would make execa fail the run itself once stdout is destroyed.
+    buffer: !options.closeStdout,
   })
+  // Read to the end of the stream: an unbuffered run can resolve before stderr has drained.
+  let unbufferedStderr: Promise<string> | undefined
+  if (options.closeStdout) {
+    subprocess.stdout?.destroy()
+    unbufferedStderr = text(subprocess.stderr!)
+  }
+  const result = await subprocess
 
   return {
     exitCode: result.exitCode ?? 1,
-    stdout: result.stdout,
-    stderr: result.stderr,
+    stdout: result.stdout ?? "",
+    stderr: result.stderr ?? (await unbufferedStderr) ?? "",
     timedOut: result.timedOut === true,
     home,
     json() {
