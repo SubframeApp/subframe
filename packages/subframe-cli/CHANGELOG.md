@@ -1,5 +1,11 @@
 # @subframe/cli
 
+## 1.215.8
+
+### Patch Changes
+
+- aabc36a: Commands no longer crash when the program reading their output closes the pipe early.
+
 ## 1.215.7
 
 ### Patch Changes
